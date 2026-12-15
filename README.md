@@ -2,7 +2,7 @@
 
 Situs catur buatan saya, Christopher Kent Pratama (Kentdoz). Awalnya cuma mau bikin rak buku catur digital, lalu lama-lama berkembang jadi tempat main, latihan, dan menganalisis partai.
 
-**Coba langsung:** https://kentpratama.github.io/chess-library/
+**Coba langsung:** https://kentpratama.github.io/Chess-Library/
 
 ## Isinya
 
