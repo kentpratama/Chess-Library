@@ -1,42 +1,49 @@
 # Chess Library
 
-Situs catur buatan saya, Christopher Kent Pratama (Kentdoz). Awalnya cuma mau bikin rak buku catur digital, lalu lama-lama berkembang jadi tempat main, latihan, dan menganalisis partai.
+A chess website I built myself. It started as a digital shelf for chess books, and slowly turned into a place to play, practice, and analyze games.
 
-**Coba langsung:** https://kentpratama.github.io/Chess-Library/
+**Live site:** https://kentpratama.github.io/chess-library/
 
-## Isinya
+## Features
 
-- **Main lawan bot** dari Elo 400 sampai sekitar 2000, dengan kontrol waktu bullet, blitz, dan rapid. Botnya saya tulis sendiri dalam JavaScript murni, tanpa Stockfish dan tanpa server.
-- **Puzzle** mate dalam satu dan dua langkah, lengkap dengan rating puzzle.
-- **Analisis partai.** Kamu bisa membuka lagi partaimu, melihat langkah yang meleset, mencoba variasi, dan melihat perkiraan akurasi.
-- **Turnamen.** Arena dan Knockout setiap hari, plus Piala Gelar mingguan untuk mengejar gelar dari Pawn Master sampai Emperor Master. Semua pesertanya bot.
-- **Rating, leaderboard, dan penghargaan** untuk bullet, blitz, rapid, dan puzzle.
-- **Profil dengan grafik rating.** Kalau masuk dengan Google, progresmu ikut tersimpan di akun.
-- **Buku pembukaan** dan pengaturan tampilan papan serta bidak.
+- **Play against bots** from about 400 to 2000 Elo, with bullet, blitz, and rapid time controls. The bots run on a chess engine I wrote from scratch in plain JavaScript. No Stockfish, no server.
+- **Puzzles**: mate in one and mate in two, with a separate puzzle rating.
+- **Game analysis**: reopen a finished game, see where it went wrong, try variations, and get an estimated accuracy.
+- **Tournaments**: daily Arena and Knockout events, plus a weekly Title Cup where you can earn titles from Pawn Master up to Emperor Master. Every other participant is a bot.
+- **Ratings, leaderboard, and awards** for bullet, blitz, rapid, and puzzles.
+- **Profile with rating charts**: sign in with Google and your progress is saved to your account.
+- **Opening book** and board and piece customization.
 
-## Cara kerjanya
+## How it works
 
-Semuanya satu halaman statis: `index.html` ditambah beberapa berkas JSON. Mesin caturnya jalan di Web Worker langsung di peramban. Data permainan disimpan di `localStorage`. Login dan sinkronisasi akun memakai Firebase (Authentication dan Firestore). Tanpa login, situsnya tetap bisa dipakai penuh.
+The whole site is a static page: one `index.html` plus a few JSON files. There is no backend of my own.
 
-## Menjalankan sendiri
+- **Engine:** runs in a Web Worker inside the browser, so the page stays responsive while the bot thinks.
+- **Saved data:** ratings, game history, and settings are stored in the browser's `localStorage`. Without an account, everything stays on your device.
+- **Accounts:** sign-in and cloud sync use Firebase Authentication and Firestore. Signing in is optional, and the site works fully without it.
+- **Tournaments and leaderboard:** the bots, pairings, and results are generated in the browser from a daily seed, so there are no real players involved.
 
-Cukup buka folder ini lewat server statis apa pun, misalnya:
+## Run it locally
+
+Serve the folder with any static server, for example:
 
 ```
 python3 -m http.server 8000
 ```
 
-lalu buka `http://localhost:8000`. Login Google hanya akan jalan di domain yang sudah didaftarkan di proyek Firebase.
+Then open `http://localhost:8000`. Google sign-in only works on domains that are authorized in the Firebase project, so it will not work on localhost unless you add your own Firebase config.
 
-## Kredit
+## Credits
 
-- Set bidak: Colin M.L. Burnett (GPLv2+), Alexis Luengas (Apache 2.0), Maurizio Monge (MIT), Armando Hernandez Marroquin (GPLv2+), RhosGFX (CC0).
-- Data pembukaan: [Lichess chess-openings](https://github.com/lichess-org/chess-openings) (CC0).
-- Semua lawan di turnamen dan leaderboard adalah bot buatan situs ini, bukan pemain sungguhan.
+Credits are the names of the people whose work this project uses. Their licenses require me to mention them.
 
-## Tentang saya
+- **Chess pieces:** Colin M.L. Burnett (GPLv2+), Alexis Luengas (Apache 2.0), Maurizio Monge (MIT), Armando Hernandez Marroquin (GPLv2+), and RhosGFX (CC0).
+- **Opening data:** [Lichess chess-openings](https://github.com/lichess-org/chess-openings) (CC0).
+- All opponents in tournaments and on the leaderboard are bots made for this site, not real people.
 
-Saya Kent. Lagi belajar bikin hal-hal teknis sambil main catur (rapid sekitar 1200 di Chess.com).
+## About me
+
+I'm Kent. I like building technical things and playing chess (around 1200 rapid on Chess.com).
 
 - Chess.com: https://www.chess.com/member/kentdoz
 - Lichess: https://lichess.org/@/Kentdoz
