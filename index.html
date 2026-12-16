@@ -568,6 +568,71 @@
   .pfRs { flex: none; width: 30px; height: 30px; border-radius: 8px; display: grid; place-items: center; color: #fff; font-weight: 700; background: #999; } .pfRs.rw { background: #2e7d4f; } .pfRs.rl { background: #c0392b; } .pfRs.rd { background: #8d96a0; }
   .pfGt { display: grid; flex: 1; min-width: 0; } .pfGt small { color: var(--ink-soft); } .pfDl { font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink-soft); }
   .pfAct { display: grid; gap: 8px; } .pfPriv { margin: 14px 0; color: var(--ink-soft); font-size: .88rem; } .pfPriv summary { cursor: pointer; font-weight: 600; }
+  #accBtn img { width: 30px; height: 30px; border-radius: 50%; object-fit: cover; display: block; } .icon-btn.in { overflow: visible; }
+  .accMd { position: fixed; inset: 0; z-index: 90; background: rgba(20, 16, 14, .5); display: grid; place-items: center; padding: 16px; animation: ovIn .2s ease both; }
+  .accSh { width: min(440px, 100%); max-height: 90dvh; overflow: auto; background: var(--surface); border-radius: 18px; padding: 22px; display: grid; gap: 14px; box-shadow: 0 20px 50px rgba(0,0,0,.3); }
+  .accSh h3 { margin: 0; font-size: 1.2rem; } .accBt { display: grid; gap: 8px; } .accBt .btn { width: 100%; justify-content: center; }
+  .pfCmp { display: grid; gap: 8px; } .pfCmpI { display: grid; gap: 2px; padding: 12px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--bg); } .pfCmpI small { color: var(--ink-soft); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; font-size: .7rem; } .pfCmpI b { font-size: 1.05rem; } .pfCmpI span { color: var(--ink-soft); font-size: .85rem; }
+  .pfLs { margin: 0; padding-left: 20px; color: var(--ink-soft); display: grid; gap: 6px; line-height: 1.45; }
+  .pfDi { padding: 12px; border: 1.5px solid var(--line); border-radius: 12px; font: inherit; background: #fff; }
+  .pfUn { display: flex; align-items: center; border: 1.5px solid var(--line); border-radius: 12px; background: #fff; overflow: hidden; } .pfUn:focus-within { border-color: var(--accent); } .pfUn span { padding-left: 14px; color: var(--ink-soft); font-weight: 700; } .pfUn input { flex: 1; min-width: 0; border: 0; outline: 0; padding: 12px 12px 12px 4px; font: inherit; background: transparent; }
+  .pfHint { margin: 0; font-size: .82rem; color: var(--ink-soft); } .pfHint.ok { color: #2e7d4f; } .pfHint.no { color: #c0392b; } .pfBtns { display: grid; gap: 8px; }
+  .pfAcc { display: grid; gap: 0; padding: 4px; } .pfAr { display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px; border: 0; border-bottom: 1px solid var(--line); background: transparent; font: inherit; color: var(--ink); text-align: left; cursor: pointer; border-radius: 10px; } .pfAr:last-child { border-bottom: 0; } .pfAr:hover { background: rgba(var(--ink-rgb), .05); }
+  .pfAr i { flex: none; width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; background: var(--chip); } .pfAr svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .pfAr span { display: grid; flex: 1; } .pfAr small { color: var(--ink-soft); } .pfAr em { font-style: normal; font-size: 1.4rem; color: var(--ink-soft); } .pfAr.dng { color: #b3261e; } .pfAr.dng i { background: #f8dcd8; }
+  .sq.premC::after { box-shadow: inset 0 0 0 0.55cqw rgba(24, 92, 214, 0.75); }
+  #view-analisis > .wrap { max-width: 1240px; }
+  .anLoad { display: grid; gap: 14px; margin-top: 22px; }
+  .anLoadL, .anLoadR { grid-template-columns: minmax(0, 1fr); }
+  .anLoadL > *, .anLoadR > * { min-width: 0; max-width: 100%; box-sizing: border-box; }
+  .anLoadL textarea { box-sizing: border-box; }
+  .anLoadL .seg, .anLoadL .anSp { flex-wrap: wrap; }
+  .anLoadL, .anLoadR { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px; display: grid; gap: 12px; align-content: start; min-width: 0; }
+  .anLoadL h2, .anLoadL .lede, .anLoadR .anH3 { margin: 0; }
+  .anLoadL textarea { width: 100%; min-height: 140px; resize: vertical; padding: 12px; border: 1.5px solid var(--line); border-radius: 12px; font: 0.86rem/1.5 ui-monospace, Menlo, Consolas, monospace; background: #fff; color: var(--ink); }
+  .anLoadL textarea:focus { outline: 0; border-color: var(--accent); }
+  .anLoadL .anBtns { display: flex; gap: 8px; flex-wrap: wrap; } .anLoadL .anBtns .btn { flex: 1; min-width: 120px; justify-content: center; }
+  @media (min-width: 900px) {
+    .anGrid { max-width: 1200px; margin-inline: auto; gap: 28px; }
+    .anBoardCol { position: sticky; top: calc(76px + env(safe-area-inset-top, 0px)); }
+    .anSide { flex: 0 0 440px; max-width: 440px; }
+    .anMoves { max-height: calc(100vh - 470px); min-height: 170px; }
+    .anLoad { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); max-width: 1200px; margin-inline: auto; align-items: start; gap: 20px; }
+  }
+  @media (min-width: 700px) and (min-aspect-ratio: 1/1) {
+    body.focus .boardCol { position: relative; margin-left: 46px; }
+    body.focus .caps { position: absolute; left: -44px; flex-direction: column; align-items: center; gap: 4px; width: 36px; min-height: 0; }
+    body.focus #oppCaps { top: 0; } body.focus #meCaps { bottom: 0; flex-direction: column-reverse; }
+    body.focus .caps .cg { flex-direction: column; }
+    body.focus .caps .pc { width: 24px; height: 24px; margin: 0 0 -13px 0; }
+    body.focus .caps .cg .pc:last-child { margin-bottom: 0; }
+  }
+  .rline { display: grid !important; justify-items: center; gap: 6px; }
+  .rlCat { color: var(--ink-soft); font-size: .78rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+  .rlRow { display: inline-flex; align-items: center; gap: 12px; padding: 8px 16px; border-radius: 999px; background: var(--chip); }
+  .rlRow b { font-size: 1.35rem; font-variant-numeric: tabular-nums; } .rlOld { color: var(--ink-soft); }
+  .rlAr { width: 22px; height: 22px; fill: none; stroke: var(--ink-soft); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+  .rlD { font-weight: 700; font-size: .95rem; padding: 2px 12px; border-radius: 999px; } .rlD.up { background: #dcefe3; color: #1f6a3d; } .rlD.dn { background: #f8dcd8; color: #a3271d; } .rlD.zz { background: var(--chip); color: var(--ink-soft); }
+  #overOv { padding: 8px; }
+  #overOv > .card { width: min(100%, 340px); padding: 14px 14px 12px; }
+  #overOv .rico { width: 38px; height: 38px; margin-bottom: 4px; }
+  #overOv .rico svg { width: 20px; height: 20px; }
+  #overOv h3 { font-size: 1.35rem; margin: 0 0 2px; }
+  #overOv p { margin: 0 0 8px; font-size: 0.88rem; }
+  #overOv .rline { gap: 4px; margin: 0 0 10px !important; }
+  #overOv .rlCat { font-size: 0.68rem; }
+  #overOv .rlRow { gap: 8px; padding: 4px 12px; }
+  #overOv .rlRow b { font-size: 1.05rem; }
+  #overOv .rlAr { width: 16px; height: 16px; }
+  #overOv .rlD { font-size: 0.8rem; padding: 1px 10px; }
+  #overOv .acts { gap: 6px; }
+  #overOv .acts .btn { min-height: 36px; font-size: 0.86rem; padding-inline: 6px; }
+  .anLoadL, .anLoadR { grid-template-columns: minmax(0, 1fr); box-sizing: border-box; width: 100%; overflow: hidden; }
+  .anLoadL > *, .anLoadR > * { min-width: 0; max-width: 100%; box-sizing: border-box; }
+  .anLoadL textarea { box-sizing: border-box; display: block; }
+  .anLoadL .seg, .anLoadL #anSpeed { flex-wrap: wrap; min-width: 0; }
+  .anLoadL .anBtns .btn { min-width: 0; }
+  @media (max-width: 899px) { .anLoad { grid-template-columns: minmax(0, 1fr); } .anSpeedRow { flex-wrap: wrap; gap: 8px; } .anSpeedRow .seg { display: flex; gap: 8px; flex: 1 1 100%; } .anSpeedRow .seg .opt { flex: 1; min-width: 0; } .anLoadL { padding: 14px; } }
   /* turnamen */
   .tnBtns { display: flex; flex-direction: column; gap: 8px; margin-top: auto; padding-top: 12px; }
   .tnBack { margin-bottom: 14px; }
@@ -596,7 +661,7 @@
   .sq.prem::after { content: ""; position: absolute; inset: 0; pointer-events: none; }
   .sq.prem::after { background: rgba(24, 92, 214, 0.32); animation: premIn 0.16s ease-out both; }
   .sq.premT::after { background: rgba(24, 92, 214, 0.4); }
-  @keyframes premIn { from { opacity: 0; transform: scale(0.88); } to { opacity: 1; transform: scale(1); } }
+  @keyframes premIn { from { opacity: 0; } to { opacity: 1; } }
   .sq.last { background-image: linear-gradient(var(--hl-last), var(--hl-last)); }
   .sq.sel { background-image: linear-gradient(var(--hl-sel), var(--hl-sel)); }
   .sq.prem::after { z-index: 0; }
@@ -899,12 +964,12 @@
                 <p id="overText"></p>
                 <p class="rline" id="overRating" hidden></p>
                 <div class="acts">
-                  <button class="btn primary" id="againBtn" type="button" data-nosound="1">Cari Lawan Lagi</button>
+                  <button class="btn primary" id="againBtn" type="button" data-nosound="1">Game Baru</button>
                   <a class="btn" id="analBtn" href="#analisis">Analisis</a>
                   <button class="btn" id="reviewBtn" type="button">Lihat Papan</button>
                   <button class="btn" id="overMenuBtn" type="button">Menu</button>
                 </div>
-                <p class="honest">Lawan Adalah Bot</p>
+                
               </div>
             </div>
           </div>
@@ -1668,6 +1733,42 @@ var ChessEngine = (function () {
     return arr ? arr[(Math.random() * arr.length) | 0] : null;
   }
 
+  /* buku pembukaan pemula: garis populer dan mudah, dipakai bot menengah ke bawah */
+  var BEG_LINES = [
+    'e2e4 e7e5 g1f3 b8c6 f1c4 f8c5 c2c3 g8f6 d2d3 d7d6',
+    'e2e4 e7e5 g1f3 b8c6 f1c4 f8c5 c2c3 g8f6 d2d4 e5d4',
+    'e2e4 e7e5 g1f3 b8c6 f1c4 g8f6 d2d3 f8c5 e1g1 d7d6',
+    'e2e4 e7e5 g1f3 b8c6 f1c4 g8f6 b1c3 f8c5 e1g1 d7d6',
+    'e2e4 e7e5 g1f3 b8c6 f1b5 a7a6 b5a4 g8f6 e1g1 f8e7',
+    'e2e4 e7e5 g1f3 b8c6 f1b5 g8f6 e1g1 f6e4 d2d4 e4d6',
+    'e2e4 e7e5 g1f3 b8c6 d2d4 e5d4 f3d4 g8f6 b1c3 f8b4',
+    'e2e4 e7e5 g1f3 b8c6 d2d4 e5d4 f3d4 f8c5 d4b3 c5b6',
+    'e2e4 e7e5 b1c3 g8f6 f1c4 f6e4 c3e4 d7d5 c4d5 d8d5',
+    'e2e4 e7e5 g1f3 g8f6 f3e5 d7d6 e5f3 f6e4 d2d4 d6d5',
+    'e2e4 c7c5 g1f3 d7d6 d2d4 c5d4 f3d4 g8f6 b1c3 a7a6',
+    'e2e4 e7e6 d2d4 d7d5 b1c3 g8f6 c1g5 f8e7 e4e5 f6d7',
+    'e2e4 c7c6 d2d4 d7d5 b1c3 d5e4 c3e4 c8f5 e4g3 f5g6',
+    'd2d4 d7d5 c1f4 g8f6 e2e3 e7e6 g1f3 c7c5 c2c3 b8c6',
+    'd2d4 d7d5 c2c4 e7e6 b1c3 g8f6 c1g5 f8e7 e2e3 e8g8',
+    'd2d4 d7d5 c2c4 d5c4 g1f3 g8f6 e2e3 e7e6 f1c4 c7c5',
+    'd2d4 g8f6 c1f4 d7d5 e2e3 e7e6 g1f3 f8d6 f4g3 e8g8',
+    'd2d4 g8f6 c2c4 e7e6 b1c3 f8b4 e2e3 e8g8 f1d3 d7d5',
+    'c2c4 e7e5 b1c3 g8f6 g1f3 b8c6 g2g3 d7d5 c4d5 f6d5',
+    'g1f3 d7d5 d2d4 g8f6 c1f4 e7e6 e2e3 f8d6 f4g3 e8g8'
+  ];
+  var BEG = null;
+  function begMove(ucis) {
+    if (!BEG) {
+      BEG = {};
+      BEG_LINES.forEach(function (ln) {
+        var parts = ln.split(' '), key = '', i;
+        for (i = 0; i < parts.length; i++) { (BEG[key] || (BEG[key] = [])).push(parts[i]); key += (key ? ' ' : '') + parts[i]; }
+      });
+    }
+    var arr = BEG[ucis.join(' ')];
+    return arr ? arr[(Math.random() * arr.length) | 0] : null;
+  }
+
   /* ---------- Pencarian ---------- */
   function Searcher() {
     this.bits = 20;
@@ -1861,6 +1962,10 @@ var ChessEngine = (function () {
     this.qsOn = cfg.qs !== false;
     var us = pos.side;
 
+    if (cfg.elo >= 640 && cfg.elo < 1300 && ucis && ucis.length < 12) {
+      var bg = begMove(ucis);
+      if (bg) { var bgm = pos.parseUci(bg); if (bgm) { out.move = bgm; out.book = true; return out; } }
+    }
     if (cfg.rand && Math.random() < cfg.rand) {
       out.move = moves[(Math.random() * moves.length) | 0];
       return out;
@@ -2000,6 +2105,10 @@ var ChessEngine = (function () {
     if (tt <= 300000 && ctx.oleft !== undefined && elo >= 1000 && ctx.oleft < left * 0.7) t *= 0.6;
     if (ph.end && left < Math.max(20000, (ctx.total || 0) * 0.15)) t *= 0.45;
     if (hint === 'normal' && Math.random() < hesitation(elo)) t *= 2 + Math.random() * 1.5;
+    if (elo < 1000) {
+      t *= elo < 700 ? 0.25 : elo < 900 ? 0.35 : 0.5;
+      t = Math.min(t, (elo < 700 ? 1200 : elo < 900 ? 1800 : 2600) * (0.5 + Math.random()));
+    }
     cap = left * (left < 15000 ? 0.08 : 0.3);
     if (left < 5000) cap = Math.min(cap, 220);
     t = Math.min(t, cap, hint === 'hard' ? 45000 : Math.max(8000, tt * 0.02), 90000, Math.max(100, left - 150));
@@ -2276,12 +2385,12 @@ var ChessEngine = (function () {
       '<div class="anNav"><button class="btn" id="anFirst" type="button" aria-label="Awal">\u23ee</button><button class="btn" id="anPrev" type="button" aria-label="Mundur">\u25c0</button><button class="btn" id="anNext" type="button" aria-label="Maju">\u25b6</button><button class="btn" id="anLast" type="button" aria-label="Akhir">\u23ed</button><button class="btn" id="anFlip" type="button">Balik</button></div></div>' +
       '<div class="anSide"><div class="anEval"><b id="anScore">0.0</b><span id="anDepth"></span><span id="anBest"></span></div><div class="anFb" id="anFb"></div>' +
       '<div class="anMoves" id="anMoves"></div><svg class="anGraph" id="anGraph" viewBox="0 0 300 60" preserveAspectRatio="none" hidden></svg><div class="anSum" id="anSum" hidden></div></div></div>' +
-      '<div class="anLoad"><h2>Analisis Partai</h2><p class="lede">Tempel PGN dari chess.com atau Lichess, daftar langkah, atau FEN. Engine buatan sendiri, kekuatan sekitar 2000 Elo.</p>' +
+      '<div class="anLoad"><div class="anLoadL"><h2>Analisis Partai</h2><p class="lede">Tempel PGN dari chess.com atau Lichess, daftar langkah, atau FEN. Engine buatan sendiri, kekuatan sekitar 2000 Elo.</p>' +
       '<textarea id="anPgn" rows="5" placeholder="[Event &quot;Partai&quot;]&#10;1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 ..."></textarea><p class="anMsg" id="anMsg" hidden></p>' +
       '<div class="anSpeedRow"><span>Kecepatan</span><div class="seg" id="anSpeed"><button class="opt txt" type="button" data-ms="200" aria-pressed="false">Cepat</button><button class="opt txt" type="button" data-ms="400" aria-pressed="true">Normal</button><button class="opt txt" type="button" data-ms="1000" aria-pressed="false">Dalam</button></div></div>' +
       '<div class="anBtns"><button class="btn primary" id="anRun" type="button">Analisis</button><button class="btn" id="anNew" type="button">Papan Baru</button><button class="btn" id="anStop" type="button" hidden>Batal</button></div>' +
       '<progress id="anProg" hidden></progress><p class="anProgT" id="anProgT" hidden></p>' +
-      '<h3 class="anH3">Dari Sejarah Partai</h3><div class="anHist" id="anHist"></div></div></div>';
+      '</div><div class="anLoadR"><h3 class="anH3">Dari Sejarah Partai</h3><div class="anHist" id="anHist"></div></div></div></div>';
     document.querySelector('main').appendChild(s);
   })();
 
@@ -2421,7 +2530,8 @@ var ChessEngine = (function () {
     if (h === 'analisis' && typeof anOpen === 'function') anOpen();
     if (h === 'play' && !G && !srch) { renderRank(); showSetupOnly(); }
     if (h === 'settings') { renderPreview(); $('setBtn').setAttribute('aria-current', 'page'); } else $('setBtn').removeAttribute('aria-current');
-    if (h !== 'play') document.body.classList.remove('focus');
+    if (h !== 'play') { document.body.classList.remove('focus'); $('focusBtn').querySelector('.lbl').textContent = 'Fokus'; }
+    else if (focusWant && G) { document.body.classList.add('focus'); $('focusBtn').querySelector('.lbl').textContent = 'Normal'; }
     shownHash = h;
     window.scrollTo(0, 0);
   }
@@ -2675,7 +2785,7 @@ var ChessEngine = (function () {
   function tcParse(t) { var a = t.split('+'); return { m: +a[0], inc: +a[1] }; }
   /* ---------- rumus rating ---------- */
   /* R: rating pemain, opp: Elo lawan, S: 1 / 0.5 / 0, n: partai selesai sebelumnya di jenis ini, rnd: angka acak 0..1 */
-  var K_TRANS = [40, 36, 32, 28, 24];
+  var K_TRANS = [50, 45, 40, 35, 30];
   function ratingChange(R, opp, S, n, rnd) {
     var E = 1 / (1 + Math.pow(10, (opp - R) / 400)), K, ch;
     if (S === 0.5) {
@@ -2683,11 +2793,12 @@ var ChessEngine = (function () {
       ch = Math.round(Math.max(-2, Math.min(2, 0.2 * K * (0.5 - E))));
       return (ch === 0 ? 0 : ch);
     }
-    if (n < 5) K = S === 1 ? 200 : 160;
+    if (n < 5) K = S === 1 ? 240 : 190;
     else if (n < 10) K = S === 1 ? K_TRANS[n - 5] : 20;
     else K = 20;
     ch = K * (S - E);
-    if (n >= 10) ch = S === 1 ? Math.max(1, Math.min(15, ch)) : Math.max(-10, Math.min(-3, ch));
+    if (n >= 10 && R < 1000) ch = S === 1 ? Math.max(8, Math.min(20, 24 * (1 - E) + 6)) : -Math.max(10, Math.min(15, 16 * E + 4));
+    else if (n >= 10) ch = S === 1 ? Math.max(1, Math.min(15, ch)) : Math.max(-10, Math.min(-3, ch));
     if (R > 2000) ch = S === 1 ? 1 + (rnd < 0.5 ? 0 : 1) : Math.max(-10, Math.min(-3, ch));
     if (S === 0) ch *= Math.max(0.1, Math.min(1, (R - 100) / 100));
     ch = Math.round(ch);
@@ -3161,7 +3272,7 @@ var ChessEngine = (function () {
   }
   function tnAfter() {
     var b = $('againBtn');
-    if (!G || !G.tn) { b.textContent = 'Cari Lawan Lagi'; return; }
+    if (!G || !G.tn) { b.textContent = 'Game Baru'; return; }
     var ev = tnEvById(G.tn.ev), st = tnSt(ev);
     $('overText').textContent += ' ' + (G.tnNote || '');
     if (G.tn.kind === 'ar') b.textContent = (tnNow() < ev.E && !st.left) ? 'Next Opponent' : 'Lihat Peringkat';
@@ -3477,22 +3588,50 @@ var ChessEngine = (function () {
     b.innerHTML = u && u.photoURL ? '<img alt="" referrerpolicy="no-referrer" src="' + esc(u.photoURL) + '">' : '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c1-4 4-6 8-6s7 2 8 6"/></svg>';
   }
   function accWeight() { var w = 0; ['rapid', 'blitz', 'bullet', 'puzzle'].forEach(function (c) { w += rLoad(c).n; }); return w + (jget('awards', []) || []).length; }
+  var DEFR = '{"r":400,"n":0,"last":0,"h":[]}';
+  var SYNC_DEF = { 'title': '0', 'awards': '[]', 'games': '[]', 'stats': '{}', 'puzzle.done': '{}', 'rating.rapid': DEFR, 'rating.blitz': DEFR, 'rating.bullet': DEFR, 'rating.puzzle': DEFR };
+  function accSum(get) {
+    var o = {}, n = 0, aw = 0;
+    ['rapid', 'blitz', 'bullet', 'puzzle'].forEach(function (c) { var r = null; try { r = JSON.parse(get('rating.' + c) || 'null'); } catch (e) { /* abaikan */ } o[c] = r && typeof r.r === 'number' ? r : { r: 400, n: 0 }; n += o[c].n; });
+    try { aw = (JSON.parse(get('awards') || '[]') || []).length; } catch (e) { /* abaikan */ }
+    return { r: o, n: n, aw: aw };
+  }
+  function accSumHtml(t, sm, empty) {
+    if (empty) return '<div class="pfCmpI"><small>' + t + '</small><b>Belum Ada Data</b></div>';
+    return '<div class="pfCmpI"><small>' + t + '</small><b>Rapid ' + sm.r.rapid.r + ' \u00b7 Blitz ' + sm.r.blitz.r + '</b><span>Bullet ' + sm.r.bullet.r + ' \u00b7 Puzzle ' + sm.r.puzzle.r + '</span><span>' + sm.n + ' Partai Dan Puzzle \u00b7 ' + sm.aw + ' Piala</span></div>';
+  }
+  function mdOpen(html, lock) {
+    var o = $('accMd'); if (!o) { o = document.createElement('div'); o.id = 'accMd'; o.className = 'accMd'; document.body.appendChild(o); }
+    o.dataset.lock = lock ? '1' : ''; o.innerHTML = '<div class="accSh" role="dialog" aria-modal="true">' + html + '</div>'; o.hidden = false;
+  }
+  function mdClose() { var o = $('accMd'); if (o) o.hidden = true; }
+  function accApply(d) {
+    ACC.applying = true;
+    SYNC_KEYS.forEach(function (k) { lsSet(k, d && d[k] !== undefined ? d[k] : SYNC_DEF[k]); });
+    lsSet('syncuid', ACC.user.uid); ACC.applying = false; location.reload();
+  }
+  function accChoose(cloudHas, cd) {
+    var lc = accSum(lsGet), cc = cloudHas ? accSum(function (k) { return cd[k]; }) : null;
+    ACC.choice = { has: cloudHas, cd: cd };
+    mdOpen('<h3>Progres Ditemukan</h3><p class="pfTxt">' + (cloudHas ? 'Ada progres di perangkat ini dan di akunmu. Pilih mana yang mau kamu lanjutkan.' : 'Perangkat ini sudah punya progres. Mau dilanjutkan ke akun barumu, atau mulai dari awal?') + '</p><div class="pfCmp">' + accSumHtml('Perangkat Ini', lc, false) + accSumHtml('Akunmu', cc, !cloudHas) + '</div><div class="accBt"><button class="btn primary" type="button" data-md="keep">Lanjutkan Progres Perangkat Ini</button>' + (cloudHas ? '<button class="btn" type="button" data-md="cloud">Pakai Data Akun</button>' : '') + '<button class="btn warn" type="button" data-md="fresh">Mulai Dari Nol</button></div>', true);
+  }
+  function accDone() { ACC.synced = true; lsSet('syncuid', ACC.user.uid); mdClose(); accPush(true); accRender(); }
   function accState(u) {
     ACC.user = u; ACC.prof = null; ACC.synced = false;
     if (!u) { lsSet('acc', ''); accRender(); return; }
     lsSet('acc', '1');
     var F = ACC.fb.F;
+    u.reload().catch(function (e) { if (e && /user-not-found|user-token-expired|invalid-user-token|user-disabled/.test(e.code || '')) { lsSet('syncuid', ''); accSignOut(); } });
     F.getDoc(F.doc(ACC.fb.db, 'users', u.uid)).then(function (s) {
+      if (!s.exists() && lsGet('syncuid') === u.uid) { lsSet('syncuid', ''); accSignOut(); return; }
       ACC.prof = s.exists() ? s.data() : {};
-      var cw = ACC.prof.w | 0, lw = accWeight();
-      if (ACC.prof.d && cw > lw) {
-        if (lw === 0 || confirm('Data di akunmu lebih banyak dari data di perangkat ini. Pakai data akun? (Data di perangkat ini akan diganti.)')) {
-          ACC.applying = true;
-          Object.keys(ACC.prof.d).forEach(function (k) { lsSet(k, ACC.prof.d[k]); });
-          ACC.applying = false; location.reload(); return;
-        }
-      }
-      ACC.synced = true;
+      var cw = ACC.prof.w | 0, lw = accWeight(), has = !!(ACC.prof.d && cw > 0), same = lsGet('syncuid') === u.uid;
+      if (has && lw === 0) { accApply(ACC.prof.d); return; }
+      if (has && lw > 0 && cw !== lw) {
+        if (same) { if (cw > lw) { accApply(ACC.prof.d); return; } }
+        else { accRender(); accChoose(true, ACC.prof.d); return; }
+      } else if (!has && lw > 0 && !same) { accRender(); accChoose(false, null); return; }
+      ACC.synced = true; lsSet('syncuid', u.uid);
       if (lw > cw || !ACC.prof.createdAt) accPush(true);
       accRender();
     }).catch(function () { ACC.err = 'Gagal membaca data akun. Cek koneksi lalu muat ulang.'; accRender(); });
@@ -3503,7 +3642,7 @@ var ChessEngine = (function () {
     clearTimeout(pushT);
     pushT = setTimeout(function () {
       var F = ACC.fb.F, d = {};
-      SYNC_KEYS.forEach(function (k) { var v = lsGet(k); if (v !== null) d[k] = v; });
+      SYNC_KEYS.forEach(function (k) { var v = lsGet(k); d[k] = v !== null ? v : SYNC_DEF[k]; });
       var o = { d: d, w: accWeight(), updatedAt: Date.now(), name: ACC.user.displayName || '', photo: ACC.user.photoURL || '' };
       if (!(ACC.prof && ACC.prof.createdAt)) o.createdAt = Date.now();
       F.setDoc(F.doc(ACC.fb.db, 'users', ACC.user.uid), o, { merge: true }).then(function () { ACC.prof = Object.assign(ACC.prof || {}, o); }).catch(function () { /* coba lagi pada perubahan berikutnya */ });
@@ -3547,9 +3686,9 @@ var ChessEngine = (function () {
   function accDelete(retry) {
     var F = ACC.fb.F, A = ACC.fb.A, db = ACC.fb.db, u = ACC.user, nm = ACC.prof && ACC.prof.username;
     var ops = [F.deleteDoc(F.doc(db, 'users', u.uid))]; if (nm) ops.push(F.deleteDoc(F.doc(db, 'usernames', nm)));
-    return Promise.all(ops).then(function () { return A.deleteUser(u); }).then(function () { ACC.prof = null; lsSet('acc', ''); alert('Akunmu sudah dihapus. Data di perangkat ini tetap ada.'); }, function (e) {
+    return Promise.all(ops).then(function () { return A.deleteUser(u); }).then(function () { ACC.prof = null; lsSet('acc', ''); lsSet('syncuid', ''); mdOpen('<h3>Akun Dihapus</h3><p class="pfTxt">Akunmu sudah dihapus. Data di perangkat ini tetap ada.</p><div class="accBt"><button class="btn primary" type="button" data-md="close">Tutup</button></div>'); }, function (e) {
       if (e && e.code === 'auth/requires-recent-login' && !retry) return A.reauthenticateWithPopup(u, new A.GoogleAuthProvider()).then(function () { return accDelete(true); });
-      alert('Gagal menghapus akun. Coba keluar, masuk lagi, lalu ulangi.');
+      mdOpen('<h3>Gagal Menghapus</h3><p class="pfTxt">Coba keluar, masuk lagi, lalu ulangi.</p><div class="accBt"><button class="btn" type="button" data-md="close">Tutup</button></div>');
     });
   }
   /* statistik permainan */
@@ -3594,7 +3733,7 @@ var ChessEngine = (function () {
     if (!u) {
       h += '<div class="pfLogin"><h3>Simpan Progresmu</h3><p class="pfTxt">Masuk dengan Google supaya rating, piala, dan riwayat partaimu tersimpan di akun, jadi tidak hilang saat ganti perangkat atau membersihkan peramban.</p><button class="pfG" type="button" id="pfIn"' + (ACC.busy ? ' disabled' : '') + '><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22 12.2c0-.7-.1-1.3-.2-1.9H12v3.8h5.6a4.8 4.8 0 0 1-2.1 3.1v2.6h3.4c2-1.8 3.1-4.5 3.1-7.6z"/><path fill="#34A853" d="M12 22c2.8 0 5.1-.9 6.8-2.5l-3.4-2.6c-.9.6-2.1 1-3.4 1-2.6 0-4.8-1.8-5.600-4.1H2.900v2.700A10 10 0 0 0 12 22z"/><path fill="#FBBC05" d="M6.400 13.800a6 6 0 0 1 0-3.600V7.500H2.900a10 10 0 0 0 0 9z"/><path fill="#EA4335" d="M12 6c1.500 0 2.800.5 3.900 1.500l2.900-2.900A10 10 0 0 0 2.900 7.500l3.500 2.700C7.200 7.800 9.400 6 12 6z"/></svg>' + (ACC.busy ? 'Memproses...' : 'Masuk Dengan Google') + '</button><p class="pfNote">Tanpa login kamu tetap bisa bermain. Datanya tersimpan di perangkat ini saja.</p></div>';
     } else if (!p.username || ACC.edit) {
-      h += '<div class="pfLogin"><h3>' + (p.username ? 'Ubah Username' : 'Pilih Username') + '</h3><p class="pfNote">3 sampai 20 karakter. Huruf kecil, angka, titik, dan garis bawah.</p><div class="pfForm"><input id="pfName" type="text" maxlength="20" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="contoh: kentdoz" value="' + esc(p.username || '') + '"><button class="btn primary" type="button" id="pfSave">Simpan</button></div><p class="pfErr" id="pfMsg" hidden></p>' + (p.username ? '<button class="btn" type="button" id="pfCancel">Batal</button>' : '') + '</div>';
+      h += '<div class="pfLogin"><h3>' + (p.username ? 'Ubah Username' : 'Pilih Username') + '</h3><p class="pfTxt">Username dipakai sebagai nama unikmu. Kamu bisa mengubahnya lagi nanti.</p><div class="pfUn"><span>@</span><input id="pfName" type="text" maxlength="20" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="username" value="' + esc(p.username || '') + '"></div><p class="pfHint" id="pfHint">3 sampai 20 karakter: huruf kecil, angka, titik, garis bawah.</p><p class="pfErr" id="pfMsg" hidden></p><div class="pfBtns"><button class="btn primary" type="button" id="pfSave">Simpan Username</button>' + (p.username ? '<button class="btn" type="button" id="pfCancel">Batal</button>' : '') + '</div></div>';
     }
     /* ringkasan */
     h += '<div class="pfStats"><div><b>' + games + '</b><small>Total Partai</small></div><div><b>' + pfPct(tot.w, games) + '</b><small>Persen Menang</small></div><div><b>' + (cn[1] + cn[2] + cn[3]) + '</b><small>Piala</small></div><div><b>' + pz + '</b><small>Puzzle Selesai</small></div></div>';
@@ -3625,7 +3764,7 @@ var ChessEngine = (function () {
     rg.forEach(function (g) { var S = g.r === '1/2-1/2' ? 0.5 : (g.r === '1-0' || g.r === '0-1') ? ((g.r === '1-0' ? 0 : 1) === g.h ? 1 : 0) : -1, d = new Date(g.t); h += '<div class="pfG2"><span class="pfRs r' + (S === 1 ? 'w' : S === 0.5 ? 'd' : S === 0 ? 'l' : 'x') + '">' + (S === 1 ? 'M' : S === 0.5 ? 'S' : S === 0 ? 'K' : '?') + '</span><span class="pfGt"><b>' + esc(g.on || 'Bot') + ' · ' + (g.oe || '') + '</b><small>' + CATN[g.cat] + ' ' + esc(g.tc || '') + ' · ' + d.getDate() + ' ' + BLN[d.getMonth()] + '</small></span><span class="pfDl">' + (typeof g.rd === 'number' ? sgn(g.rd) : '') + '</span></div>'; });
     h += '</div><p class="pfNote">Statistik hasil dihitung dari partai yang selesai.</p>';
     /* akun */
-    if (u) h += '<h3 class="tnH">Akun</h3><div class="pfCard pfAct"><button class="btn" type="button" id="pfEdit">Ubah Username</button><button class="btn" type="button" id="pfOut">Keluar</button><button class="btn warn" type="button" id="pfDel">Hapus Akun</button></div>';
+    if (u) h += '<h3 class="tnH">Akun</h3><div class="pfCard pfAcc"><button type="button" class="pfAr" id="pfEdit"><i><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></i><span><b>Ubah Username</b><small>Ganti nama unikmu</small></span><em>\u203a</em></button><button type="button" class="pfAr" id="pfOut"><i><svg viewBox="0 0 24 24"><path d="M9 4H5v16h4M15 8l4 4-4 4M19 12H9"/></svg></i><span><b>Keluar</b><small>Progres tetap aman di akunmu</small></span><em>\u203a</em></button><button type="button" class="pfAr dng" id="pfDel"><i><svg viewBox="0 0 24 24"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg></i><span><b>Hapus Akun</b><small>Menghapus akun dan data di server</small></span><em>\u203a</em></button></div>';
     h += '<details class="pfPriv"><summary>Privasi Data</summary><p>Yang disimpan di akun: nama dan foto dari Google, username, rating, riwayat partai terakhir, piala, gelar, dan statistik. Email tidak disimpan. Semua partai melawan bot. Hapus Akun menghapus data akun dari server. Data di perangkat ini tidak ikut terhapus.</p></details>';
     el.innerHTML = '<a class="btn tnBack" href="#home">Kembali</a><h1 class="h-page">Profil</h1>' + h;
   }
@@ -3634,15 +3773,61 @@ var ChessEngine = (function () {
     if (b.dataset.pd) { PF_DAYS = +b.dataset.pd; profOpen(); return; }
     if (b.dataset.pf) { PF_TAB = b.dataset.pf; profOpen(); return; }
     if (b.id === 'pfIn') accSignIn();
-    else if (b.id === 'pfOut') accSignOut();
+    else if (b.id === 'pfOut') mdOpen('<h3>Keluar Dari Akun?</h3><p class="pfTxt">Progresmu tetap tersimpan di akun. Data di perangkat ini juga tetap ada.</p><div class="accBt"><button class="btn" type="button" data-md="close">Batal</button><button class="btn primary" type="button" data-md="out">Keluar</button></div>');
     else if (b.id === 'pfEdit') { ACC.edit = true; profOpen(); }
     else if (b.id === 'pfCancel') { ACC.edit = false; profOpen(); }
-    else if (b.id === 'pfDel') { if (confirm('Hapus akun? Username dan data akun di server dihapus permanen.')) accDelete(); }
+    else if (b.id === 'pfDel') delStep(1);
     else if (b.id === 'pfSave') {
       var m = $('pfMsg'); b.disabled = true;
       accName($('pfName').value).then(function () { ACC.edit = false; accPush(true); profOpen(); }, function (er) { m.hidden = false; m.textContent = er; b.disabled = false; });
     }
   });
+  function delNick() { return (ACC.prof && ACC.prof.username) || 'hapus'; }
+  function delStep(n) {
+    var nk = delNick();
+    if (n === 1) mdOpen('<h3>Hapus Akun</h3><p class="pfTxt">Ini yang akan terjadi kalau akunmu dihapus:</p><ul class="pfLs"><li>Akun dan username dihapus permanen dari server.</li><li>Rating, piala, riwayat partai, dan statistik di akun ikut hilang.</li><li>Data di perangkat ini tidak ikut terhapus.</li></ul><p class="pfTxt">Tindakan ini tidak bisa dibatalkan.</p><div class="accBt"><button class="btn" type="button" data-md="close">Batal</button><button class="btn warn" type="button" data-md="del2">Lanjut</button></div>');
+    else if (n === 2) mdOpen('<h3>Kamu Yakin?</h3><p class="pfTxt">Setelah dihapus, akun ini tidak bisa dikembalikan.</p><div class="accBt"><button class="btn" type="button" data-md="close">Tidak, Batalkan</button><button class="btn warn" type="button" data-md="del3">Ya, Saya Yakin</button></div>');
+    else mdOpen('<h3>Konfirmasi Hapus</h3><p class="pfTxt">Tulis <b>' + esc(nk) + '</b> untuk menghapus akunmu.</p><input class="pfDi" id="pfDi" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="' + esc(nk) + '"><div class="accBt"><button class="btn" type="button" data-md="close">Batal</button><button class="btn warn" type="button" data-md="del4" id="pfDgo" disabled>Hapus Akun Permanen</button></div>');
+  }
+  document.addEventListener('input', function (e) {
+    if (e.target.id === 'pfDi') $('pfDgo').disabled = e.target.value.trim().toLowerCase() !== delNick();
+    if (e.target.id === 'pfName') { var v = e.target.value.toLowerCase(); e.target.value = v; var h = $('pfHint'); if (h) { var ok = /^[a-z0-9_.]{3,20}$/.test(v) && !/^[._]|[._]$/.test(v) && !/[._]{2}/.test(v); h.className = 'pfHint' + (v ? (ok ? ' ok' : ' no') : ''); h.textContent = !v ? '3 sampai 20 karakter: huruf kecil, angka, titik, garis bawah.' : ok ? 'Format username sudah benar.' : 'Pakai 3 sampai 20 karakter. Huruf kecil, angka, titik, atau garis bawah, dan tidak diawali atau diakhiri simbol.'; } }
+  });
+  document.addEventListener('click', function (e) {
+    var o = $('accMd'), b = e.target.closest && e.target.closest('[data-md]');
+    if (o && !o.hidden && e.target === o && !o.dataset.lock) { mdClose(); return; }
+    if (!b || !o || !o.contains(b)) return;
+    var a = b.dataset.md;
+    if (a === 'close') mdClose();
+    else if (a === 'out') { mdClose(); accSignOut(); }
+    else if (a === 'keep') accDone();
+    else if (a === 'cloud') accApply(ACC.choice.cd);
+    else if (a === 'fresh') {
+      if (b.dataset.sure !== '1') { b.dataset.sure = '1'; b.textContent = 'Yakin? Semua Progres Dihapus'; return; }
+      ACC.applying = true; SYNC_KEYS.forEach(function (k) { lsSet(k, SYNC_DEF[k]); }); ACC.applying = false;
+      accDone(); location.reload();
+    }
+    else if (a === 'del2') delStep(2);
+    else if (a === 'del3') delStep(3);
+    else if (a === 'del4') { b.disabled = true; b.textContent = 'Menghapus...'; accDelete(); }
+  });
+  document.addEventListener('keydown', function (e) {
+    var v = $('view-analisis'); if (!v || v.hidden || e.ctrlKey || e.metaKey || e.altKey) return;
+    var t = e.target; if (t && (t.tagName === 'TEXTAREA' || t.tagName === 'INPUT' || t.isContentEditable)) return;
+    var id = e.key === 'ArrowLeft' ? 'anPrev' : e.key === 'ArrowRight' ? 'anNext' : e.key === 'Home' ? 'anFirst' : e.key === 'End' ? 'anLast' : '';
+    if (id) { e.preventDefault(); $(id).click(); }
+  });
+  function accPull() {
+    if (!ACC.user || !ACC.synced || !ACC.fb || document.hidden) return;
+    var F = ACC.fb.F;
+    F.getDoc(F.doc(ACC.fb.db, 'users', ACC.user.uid)).then(function (s) {
+      if (!s.exists()) { lsSet('syncuid', ''); accSignOut(); return; }
+      var d = s.data();
+      if ((d.w | 0) > accWeight() && d.d && (!G || G.over)) accApply(d.d);
+    }).catch(function () { /* abaikan */ });
+  }
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) accPull(); });
+  setInterval(accPull, 90000);
   if (lsGet('acc') === '1') accLoad();
   accBtnUpdate();
   if (!$('view-profil').hidden) profOpen();
@@ -3903,6 +4088,7 @@ var ChessEngine = (function () {
     good: { n: 'Bagus', c: '#7f9f3a', s: anSvg('<path fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" d="M5.5 12.5l4.2 4.2L18.5 8"/>') },
     inacc: { n: 'Kurang Tepat', c: '#d9a21b', s: anSvg(anTxt('?!')) },
     mistake: { n: 'Salah', c: '#d9731f', s: anSvg(anTxt('?')) },
+    miss: { n: 'Miss', c: '#d4482c', s: anSvg('<path fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" d="M7.5 7.5l9 9M16.5 7.5l-9 9"/>') },
     brilliant: { n: 'Brilian', c: '#2bb5e6', s: anSvg(anTxt('!!')) },
     great: { n: 'Langkah Hebat', c: '#7fa6d6', s: anSvg(anTxt('!')) },
     blunder: { n: 'Blunder', c: '#c8323a', s: anSvg(anTxt('??')) }
@@ -3976,6 +4162,11 @@ var ChessEngine = (function () {
     if (anSide(i - 1) === 1) { wa = 100 - wa; wb = 100 - wb; }
     var loss = Math.max(0, wa - wb), mv = AN.moves[i - 1];
     if (AN.book[i]) k = 'book'; else if (mv.u === a.uci) k = 'best'; else k = loss < 2 ? 'excellent' : loss < 5 ? 'good' : loss < 10 ? 'inacc' : loss < 20 ? 'mistake' : 'blunder';
+    if ((k === 'mistake' || k === 'blunder') && i >= 2 && AN.ev[i - 2] && wa >= 55 && loss < 25) {
+      var pa = winp(AN.ev[i - 2].cp), pb2 = winp(a.cp);
+      if (anSide(i - 2) === 1) { pa = 100 - pa; pb2 = 100 - pb2; }
+      if (pa - pb2 >= 10) k = 'miss';
+    }
     var wm = anSide(i - 1) === 1 ? 100 - wb : wb;
     if ((k === 'best' || k === 'excellent') && wm >= 45 && anSac(i)) k = 'brilliant';
     else if (k === 'best' && AN.li === 0 && AN.alt[i] !== undefined && wa - AN.alt[i] >= 14 && wa < 92 && wa > 20) k = 'great';
@@ -4159,14 +4350,14 @@ var ChessEngine = (function () {
     var i, base = EL_T[EL_T.length - 1][1];
     if (a <= EL_T[0][0]) base = EL_T[0][1];
     else for (i = 1; i < EL_T.length; i++) if (a <= EL_T[i][0]) { var p = EL_T[i - 1], q = EL_T[i]; base = p[1] + (q[1] - p[1]) * (a - p[0]) / (q[0] - p[0]); break; }
-    var rate = n ? ((c.blunder || 0) * 3 + (c.mistake || 0) * 1.5 + (c.inacc || 0) * 0.6) / n : 0;
+    var rate = n ? ((c.blunder || 0) * 3 + (c.miss || 0) * 2.2 + (c.mistake || 0) * 1.5 + (c.inacc || 0) * 0.6) / n : 0;
     var bonus = Math.min(160, (c.book || 0) * 14) * Math.min(1, Math.max(0, (a - 70) / 15)) + Math.min(2, c.brilliant || 0) * 130 + Math.min(5, c.great || 0) * 45;
     return Math.max(100, Math.round((base - rate * 900 + bonus) / 50) * 50);
   }
   function anSummary() {
     var el = $('anSum');
     if (!AN.acc) { el.hidden = true; return; }
-    var nm = AN.names || {}, ks = ['brilliant', 'great', 'best', 'excellent', 'good', 'book', 'inacc', 'mistake', 'blunder'], h = '';
+    var nm = AN.names || {}, ks = ['brilliant', 'great', 'best', 'excellent', 'good', 'book', 'inacc', 'mistake', 'miss', 'blunder'], h = '';
     h += '<div class="sumHead">Ringkasan Partai</div><div class="sumGrid"><span></span>';
     [0, 1].forEach(function (s) { h += '<span class="sumN">' + (s === 0 ? (nm.w || 'Putih') : (nm.b || 'Hitam')) + '</span>'; });
     h += '<span class="sumL">Akurasi</span>';
@@ -4381,7 +4572,7 @@ var ChessEngine = (function () {
       var cls = 'sq' + (((r + f) & 1) === 0 ? ' dark' : '');
       if (s === last[0] || s === last[1]) cls += ' last';
       if (!viewing && s === G.sel) cls += ' sel';
-      if (!viewing && G.premoves.some(function (pm) { return pm[0] === s || (pm[1] === s && !p); })) cls += ' prem' + (G.premoves.some(function (pm) { return pm[1] === s; }) ? ' premT' : '');
+      if (!viewing && G.premoves.some(function (pm) { return pm[0] === s || pm[1] === s; })) cls += ' prem' + (G.premoves.some(function (pm) { return pm[1] === s; }) ? ' premT' + (b[s] ? ' premC' : '') : '');
       if (s === checkSq) cls += ' check';
       if (!viewing && G.dests[s]) cls += ' dest' + (G.dests[s] === 2 ? ' cap' : '');
       el.className = cls;
@@ -4749,22 +4940,26 @@ var ChessEngine = (function () {
     });
     return b;
   }
+  function pmGen() {
+    var b = projBoard(), rows = [], r, f, n, p, s = '', letters = '.PNBRQK';
+    for (r = 7; r >= 0; r--) {
+      n = 0; s = '';
+      for (f = 0; f < 8; f++) {
+        p = b[r * 16 + f];
+        if (!p) { n++; continue; }
+        if (n) { s += n; n = 0; }
+        var ch = letters[p & 7]; s += (p >> 3) === 0 ? ch : ch.toLowerCase();
+      }
+      if (n) s += n;
+      rows.push(s);
+    }
+    var ps = new E.Position(rows.join('/') + ' ' + (G.human === 0 ? 'w' : 'b') + ' ' + (G.pos.fen().split(' ')[2] || '-') + ' - 0 1'), list = [];
+    ps.gen(list, false);
+    return list;
+  }
   function premoveOK(from, to) {
     try {
-      var b = projBoard(), rows = [], r, f, n, p, s = '', letters = '.PNBRQK';
-      for (r = 7; r >= 0; r--) {
-        n = 0; s = '';
-        for (f = 0; f < 8; f++) {
-          p = b[r * 16 + f];
-          if (!p) { n++; continue; }
-          if (n) { s += n; n = 0; }
-          var ch = letters[p & 7]; s += (p >> 3) === 0 ? ch : ch.toLowerCase();
-        }
-        if (n) s += n;
-        rows.push(s);
-      }
-      var ps = new E.Position(rows.join('/') + ' ' + (G.human === 0 ? 'w' : 'b') + ' ' + (G.pos.fen().split(' ')[2] || '-') + ' - 0 1'), list = [], i;
-      ps.gen(list, false);
+      var list = pmGen(), i;
       for (i = 0; i < list.length; i++) if ((list[i] & 127) === from && ((list[i] >> 7) & 127) === to) return true;
       return false;
     } catch (err) { return true; }
@@ -4789,6 +4984,7 @@ var ChessEngine = (function () {
   /* ---------- jam catur (timestamp, bukan interval) ---------- */
   function mkClock(tc) { var o = tcParse(tc); return { w: o.m * 60000, b: o.m * 60000, base: o.m * 60000, inc: o.inc * 1000, t0: 0, active: false }; }
   function pickAnom(elo, tc, base) {
+    return '';
     var p = elo < 650 ? 0.05 : elo < 1000 ? 0.14 : elo < 1200 ? 0.14 * (1200 - elo) / 200 : 0;
     if (!tc || base < 300000) p *= 0.4;
     if (Math.random() >= p) return '';
@@ -4966,11 +5162,12 @@ var ChessEngine = (function () {
     var el = $('overRating'), rs = G.rt && G.rt.res;
     if (!rs) { el.hidden = true; return; }
     el.hidden = false;
-    var prov = rs.n < 10 ? '?' : '', t0 = performance.now(), nm = CATN[G.cat] + ' ';
-    el.textContent = nm + rs.b + (rs.n - 1 < 10 ? '?' : '') + ' \u2192 ' + rs.b + prov + ' (' + sgn(rs.d) + ')';
+    var prov = rs.n < 10 ? '?' : '', t0 = performance.now();
+    el.innerHTML = '<span class="rlCat">' + CATN[G.cat] + '</span><span class="rlRow"><b class="rlOld">' + rs.b + (rs.n - 1 < 10 ? '?' : '') + '</b><svg class="rlAr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><b class="rlNew">' + rs.b + prov + '</b></span><span class="rlD ' + (rs.d > 0 ? 'up' : rs.d < 0 ? 'dn' : 'zz') + '">' + sgn(rs.d) + '</span>';
+    var nw = el.querySelector('.rlNew');
     function step(now) {
       var f = Math.min(1, (now - t0) / 700), v = Math.round(rs.b + (rs.a - rs.b) * f);
-      el.textContent = nm + rs.b + (rs.n - 1 < 10 ? '?' : '') + ' \u2192 ' + v + prov + ' (' + sgn(rs.d) + ')';
+      nw.textContent = v + prov;
       if (f < 1 && !el.hidden) requestAnimationFrame(step);
     }
     setTimeout(function () { requestAnimationFrame(step); }, 900);
@@ -5005,6 +5202,13 @@ var ChessEngine = (function () {
   /* ---------- input pemain ---------- */
   function select(s) {
     G.sel = s; G.dests = {};
+    if (!humanCanMove() && canPremove()) {
+      try {
+        var pb = projBoard();
+        pmGen().forEach(function (m) { if ((m & 127) === s) { var to = (m >> 7) & 127; G.dests[to] = (pb[to] || ((m >> 17) & 1)) ? 2 : 1; } });
+      } catch (err) { /* abaikan */ }
+      renderBoard(); return;
+    }
     G.legal.forEach(function (m) {
       if ((m & 127) === s) {
         var to = (m >> 7) & 127;
@@ -5124,7 +5328,9 @@ var ChessEngine = (function () {
     });
   }
   $('againBtn').addEventListener('click', function () { if (G && G.tn) { tnAgain(); return; } if (G && G.cat) startSearch(G.cat, G.tc); else backToMenu(); });
+  var focusWant = false;
   function setFocus(on) {
+    focusWant = on;
     document.body.classList.toggle('focus', on);
     $('focusBtn').querySelector('.lbl').textContent = on ? 'Normal' : 'Fokus';
     try {
@@ -5171,11 +5377,12 @@ var ChessEngine = (function () {
     renderAll();
   });
 
+  function myPgnName() { var n = ''; try { n = ACC.user ? ((ACC.prof && ACC.prof.username) || ACC.user.displayName || '') : ''; } catch (e) { n = ''; } return (n || 'Tamu').replace(/["\\]/g, ''); }
   function buildPgn() {
     var d = G.startedAt, pad = function (x) { return (x < 10 ? '0' : '') + x; };
     var res = G.over ? G.over.result : '*';
     var h = '[Event "Chess Library"]\n[Date "' + d.getFullYear() + '.' + pad(d.getMonth() + 1) + '.' + pad(d.getDate()) + '"]\n' +
-      '[White "' + (G.human === 0 ? 'Kamu' : (G.on || 'Bot')) + '"]\n[Black "' + (G.human === 1 ? 'Kamu' : (G.on || 'Bot')) + '"]\n' +
+      '[White "' + (G.human === 0 ? myPgnName() : (G.on || 'Bot')) + '"]\n[Black "' + (G.human === 1 ? myPgnName() : (G.on || 'Bot')) + '"]\n' +
       '[Result "' + res + '"]\n\n';
     var t = '';
     G.recs.forEach(function (r, i) { t += (i % 2 === 0 ? (i / 2 + 1) + '. ' : '') + r.san + ' '; });
