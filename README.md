@@ -2,7 +2,7 @@
 
 A chess website I built myself. It started as a digital shelf for chess books, and slowly turned into a place to play, practice, and analyze games.
 
-**Live site:** https://kentpratama.github.io/chess-library/
+**Live site:** https://kentpratama.github.io/Chess-Library/
 
 ## Features
 
