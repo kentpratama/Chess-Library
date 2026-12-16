@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://kentpratama.github.io/chess-library/sitemap.xml
+Sitemap: https://kentpratama.github.io/Chess-Library/sitemap.xml
