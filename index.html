@@ -2532,7 +2532,7 @@ function mate2Firsts(P){var out=[],L=P.legalMoves(),i;for(i=0;i<L.length;i++){if
 var CATS = [
  {n:"Dasar", d:"Mulai dari nol: aturan, notasi, dan kebiasaan pertama.", c:"#7a1f2b", b:[
   ["pemula","Beginner Guide",0,600,"P"],["rokade","Rokade, En Passant Dan Promosi",300,800,"K"],["nilai","Nilai Bidak Dan Penukaran",400,900,"R"],
-  ["notasi","Membaca Notasi Catur",400,900,"B"],["skakmat","Skakmat Dasar",500,1000,"Q"],["kesalahan","Kesalahan Umum Pemula",400,900,"N"]]},
+  ["notasi","Membaca Notasi Catur",400,900,"B"],["skakmat","Skakmat Dasar",500,1000,"Q"],["kesalahan","Kesalahan Umum Pemula",400,900,"N"],["seri","Seri Dan Stalemate",400,900,"K"]]},
  {n:"Taktik", d:"Pola yang bikin kamu menang bidak atau langsung skakmat.", c:"#2f5d8a", b:[
   ["garpu","Garpu Dan Pin",700,1200,"N"],["tusukan","Tusukan Dan Serangan Tersembunyi",800,1300,"B"],["pengalih","Pengalih Dan Pemusnah Pembela",1000,1500,"R"],
   ["pengorbanan","Pengorbanan Dan Kombinasi",1200,1700,"Q"],["matklasik","Pola Skakmat Klasik",1000,1600,"K"],["variasi","Menghitung Variasi",1400,1900,"P"]]},
@@ -2542,7 +2542,7 @@ var CATS = [
   ["ratu","Gambit Ratu Dan Slav",1100,1700,"Q"],["jebakan","Jebakan Pembukaan",700,1400,"N"]]},
  {n:"Permainan Tengah", d:"Rencana, struktur, dan serangan setelah pembukaan selesai.", c:"#8a5a2b", b:[
   ["struktur","Struktur Pion",1000,1600,"P"],["pos","Pos Kuda Dan Gajah Baik",1100,1700,"N"],["kolom","Kolom Terbuka Dan Baris Ketujuh",1100,1600,"R"],
-  ["serangan","Serangan Ke Raja",1200,1800,"K"],["strategi","Strategi Posisi",1400,2000,"B"],["inisiatif","Inisiatif Dan Tempo",1500,2100,"Q"]]},
+  ["serangan","Serangan Ke Raja",1200,1800,"K"],["strategi","Strategi Posisi",1400,2000,"B"],["inisiatif","Inisiatif Dan Tempo",1500,2100,"Q"],["rencana","Rencana Permainan Tengah Pemula",500,1000,"N"]]},
  {n:"Permainan Akhir", d:"Mengubah keunggulan kecil jadi kemenangan.", c:"#5b3f7a", b:[
   ["dasarakhir","Dasar Permainan Akhir",500,1000,"K"],["benteng","Akhir Benteng",900,1500,"R"],["pion","Akhir Pion",800,1400,"P"],
   ["gajahkuda","Akhir Gajah Dan Kuda",1100,1700,"B"],["ratuakhir","Akhir Ratu",1300,1900,"Q"],["konversi","Teknik Mengonversi Keunggulan",1400,2000,"N"]]},
@@ -3131,6 +3131,77 @@ var VARIASI={id:"variasi",title:"Menghitung Variasi",blurb:"Berpikir seperti pem
 ]}
 ]};
 BOOKS.garpu=GARPU;BOOKS.tusukan=TUSUKAN;BOOKS.pengalih=PENGALIH;BOOKS.pengorbanan=PENGORBANAN;BOOKS.matklasik=MATKLASIK;BOOKS.variasi=VARIASI;
+
+/* ----- Seri Dan Stalemate ----- */
+var SERI={id:"seri",title:"Seri Dan Stalemate",blurb:"Kapan partai berakhir seri, dan cara menghindarinya saat kamu unggul. Banyak pemula membuang kemenangan karena satu langkah pat.",chapters:[
+{name:"Stalemate",steps:[
+ I("Apa Itu Stalemate","Stalemate (pat) terjadi saat pemain yang giliran jalan tidak kena skak, tetapi tidak punya satu pun langkah sah. Hasilnya seri, bukan menang. Di sini hitam tidak bisa jalan: semua kotak raja dijaga.","7k/5Q2/6K1/8/8/8/8/8 b - - 0 1",{hl:["h8"],hl2:["g8","g7","h7"]}),
+ I("Beda Dengan Skakmat","Kalau raja kena skak dan tidak bisa lolos, itu skakmat dan kamu menang. Kalau rajanya tidak kena skak dan tidak bisa lolos, itu stalemate dan hasilnya seri. Bedanya hanya satu: ada skak atau tidak.","7k/8/6K1/8/8/8/8/5Q2 w - - 0 1",{hl2:["f8","f7"]}),
+ T("Skakmat, Bukan Pat","Beri skakmat. Satu langkah ratu membuat stalemate, jadi periksa dulu.","k7/8/1K6/8/8/7Q/8/8 w - - 0 1",MAT,{hint:"Skak di baris paling atas, dari jauh."}),
+ T("Benteng Dan Pat","Sama lagi, kali ini dengan benteng. Cari langkah yang benar-benar mengurung raja.","k7/8/K7/5R2/8/8/8/8 w - - 0 1",MAT,{hint:"Benteng ke baris paling atas."}),
+ W("Yang Perlu Diingat",["Pat terjadi saat raja tidak kena skak dan tidak ada langkah sah.","Pat berarti seri, bukan menang.","Sebelum menyudutkan raja, hitung kotak yang masih bisa dipakai."])
+]},
+{name:"Cara Lain Untuk Seri",steps:[
+ I("Pengulangan Tiga Kali","Kalau posisi yang sama muncul tiga kali dengan pemain yang sama harus jalan, salah satu pemain boleh meminta seri. Di bawah, kuda putih dan hitam maju mundur: itu pengulangan.",START+" w KQkq - 0 1",{demo:[["g1","f3"],["g8","f6"],["f3","g1"],["f6","g8"]]}),
+ I("Skak Abadi","Kalau kamu kalah materi, tetapi punya rangkaian skak yang tidak bisa dihindari raja lawan, kamu bisa memaksa pengulangan. Ini cara menyelamatkan partai yang hampir kalah.","6k1/5ppp/8/8/8/8/5PPP/3Q2K1 w - - 0 1",{hl2:["g8"]}),
+ I("Aturan 50 Langkah","Kalau selama 50 langkah masing-masing tidak ada bidak yang ditangkap dan tidak ada pion yang melangkah, salah satu pemain boleh meminta seri.","8/8/8/4k3/8/4K3/8/7R w - - 0 1"),
+ I("Bidak Tidak Cukup","Beberapa posisi tidak bisa dimenangkan siapa pun, jadi langsung seri. Raja melawan raja, raja dan gajah melawan raja, serta raja dan kuda melawan raja.","8/8/8/4k3/8/4K3/8/5B2 w - - 0 1",{hl:["f1"]}),
+ I("Seri Atas Kesepakatan","Kalau kedua pemain setuju, partai berakhir seri. Tawarkan seri saat posisimu lebih buruk dan peluang menangmu kecil, dan terima seri saat kamu tahu posisimu tidak aman.",START+" w KQkq - 0 1"),
+ W("Yang Perlu Diingat",["Pengulangan tiga kali dan skak abadi bisa menyelamatkan partai.","50 langkah tanpa tangkapan atau pion juga bisa berakhir seri.","Raja melawan raja, atau dengan satu gajah atau kuda, tidak bisa dimenangkan."])
+]},
+{name:"Menang Tanpa Pat",steps:[
+ I("Beri Ruang Napas","Saat unggul, jangan langsung mengurung raja lawan sampai tidak punya kotak. Biarkan satu kotak tersedia sampai langkah skakmat. Itu cara paling aman menghindari pat.","8/8/8/3k4/8/8/8/R3K3 w - - 0 1",{hl2:["d5"]}),
+ T("Mat Ratu Yang Aman","Pilih langkah yang benar-benar skakmat.","2Q5/k1K5/8/8/8/8/8/8 w - - 0 1",MAT,{hint:"Ratu ke kotak yang mengurung raja sambil skak."}),
+ T("Mat Dari Jauh","Ratu putih jauh dari raja hitam. Cari skakmatnya.","8/8/k1K5/8/5Q2/8/8/8 w - - 0 1",MAT,{hint:"Ratu ke kolom a."}),
+ T("Raja Di Pojok","Raja hitam di pojok bawah. Cari skakmat tanpa pat.","8/8/8/3Q4/8/1K6/8/k7 w - - 0 1",MAT,{hint:"Skak di baris paling bawah."}),
+ W("Yang Perlu Diingat",["Sisakan satu kotak untuk raja lawan sampai langkah terakhir.","Sebelum skak, tanya apakah lawan masih punya langkah.","Kalau tidak yakin, pilih langkah yang lebih sederhana."])
+]},
+{name:"Ujian Akhir",steps:[
+ I("Siap Ujian","Enam puzzle tentang skakmat dan pat. Di ujian tidak ada titik petunjuk. Nilai dihitung dari jawaban pertamamu.",EMPTY),
+ Q("Puzzle 1","Skakmat dalam satu langkah. Awas pat.","8/8/8/3Q4/k1K5/8/8/8 w - - 0 1",MAT),
+ Q("Puzzle 2","Beri skakmat dengan ratu.","8/8/3Q4/8/8/5K1k/8/8 w - - 0 1",MAT),
+ Q("Puzzle 3","Skakmat dengan benteng.","k1K5/8/8/5R2/8/8/8/8 w - - 0 1",MAT),
+ Q("Puzzle 4","Beri skakmat dengan benteng.","8/8/8/4R3/8/K7/8/k7 w - - 0 1",MAT),
+ Q("Puzzle 5","Cari skakmat. Awas pat.","8/8/8/5R2/8/K7/8/k7 w - - 0 1",MAT),
+ Q("Puzzle 6","Skakmat, bukan pat.","k7/8/1K6/8/8/7Q/8/8 w - - 0 1",MAT),
+ score()
+]}
+]};
+
+/* ----- Rencana Permainan Tengah Pemula ----- */
+var RENCANA={id:"rencana",title:"Rencana Permainan Tengah Pemula",blurb:"Setelah pembukaan selesai, apa yang dilakukan? Buku ini memberi kebiasaan sederhana: cari bidak lawan yang gratis, aktifkan bidak, dan amankan raja.",chapters:[
+{name:"Cari Target",steps:[
+ I("Pertanyaan Pertama","Di setiap giliran, lihat dulu apakah ada bidak lawan yang tidak dijaga. Bidak tak terjaga adalah target termudah, dan pemain di bawah 1000 sering membiarkannya.","r3k3/8/8/3n4/8/8/8/3RK3 w - - 0 1",{hl:["d5"],ar:[["d1","d5"]]}),
+ T("Ambil Yang Gratis","Tangkap bidak yang tidak dijaga.","r3k3/8/8/3n4/8/8/8/3RK3 w - - 0 1",mvs(["d1d5"]),{hint:"Kuda hitam di d5 tidak dijaga siapa pun."}),
+ I("Awas Yang Dijaga","Kalau bidak lawan dijaga, menangkapnya dengan bidak mahal bisa merugikan. Hitung dulu siapa yang menangkap balik.","4k3/8/2p5/3n4/8/8/8/3RK3 w - - 0 1",{hl:["d5"],hl2:["c6"]}),
+ T("Jangan Terburu Nafsu","Jangan buang benteng. Pilih langkah yang tidak kehilangan bidak.","k7/8/2p5/3n4/8/8/8/3RK3 w - - 0 1",safe({d1d5:"Pion c6 menjaga d5, jadi bentengmu hilang untuk satu kuda."})),
+ W("Yang Perlu Diingat",["Cari bidak lawan yang tidak dijaga setiap giliran.","Kalau bidaknya dijaga, hitung siapa yang menangkap balik.","Jangan tukar bidak mahal dengan bidak murah."])
+]},
+{name:"Aktifkan Bidak",steps:[
+ I("Benteng Perlu Kolom Terbuka","Benteng di pojok tidak berbuat apa-apa. Pindahkan ke kolom tanpa pion supaya bisa menyerang.","4k3/pp3ppp/8/8/8/8/PP3PPP/R3K3 w - - 0 1",{hl:["c1","d1"]}),
+ T("Benteng Ke Kolom Terbuka","Aktifkan bentengmu.","4k3/pp3ppp/8/8/8/8/PP3PPP/R3K3 w - - 0 1",mvs(["a1c1","a1d1"],{a1b1:"Masih ada pionmu di kolom b."}),{hint:"Kolom c dan d tidak punya pion."}),
+ I("Kuda Ke Tengah","Kuda di tepi papan menguasai sedikit kotak. Kuda di tengah menguasai banyak kotak.","4k3/pppp1ppp/8/8/8/8/PPPP1PPP/1N2K3 w - - 0 1",{hl:["c3"],hl2:["a3"]}),
+ T("Kuda Aktif","Pindahkan kuda ke kotak yang kuat.","4k3/pppp1ppp/8/8/8/8/PPPP1PPP/1N2K3 w - - 0 1",mvs(["b1c3"],{b1a3:"Kuda di tepi lemah."})),
+ W("Yang Perlu Diingat",["Benteng butuh kolom terbuka.","Kuda lebih kuat di tengah papan.","Aktifkan bidak yang paling pasif lebih dulu."])
+]},
+{name:"Amankan Raja",steps:[
+ I("Raja Di Tengah Berbahaya","Selama raja masih di tengah, lawan bisa menyerang kolom terbuka. Rokade mengamankan raja dan mengaktifkan benteng sekaligus.","rnbqk2r/pppp1ppp/5n2/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",{hl2:["e1","h1"]}),
+ T("Rokade Sekarang","Amankan rajamu dengan rokade.","rnbqk2r/pppp1ppp/5n2/2b1p3/2B1P3/5N2/PPPP1PPP/RNBQK2R w KQkq - 4 4",mvs(["e1g1"]),{hint:"Geser raja dua kotak ke kanan."}),
+ I("Saat Unggul, Tukar","Kalau kamu unggul materi, tukar bidak yang sama nilainya. Setiap pertukaran membuat keunggulanmu makin besar secara proporsional. Saat tertinggal, lakukan sebaliknya: hindari tukar.","3r2k1/5ppp/8/8/8/5N2/5PPP/3R2K1 w - - 0 1"),
+ W("Yang Perlu Diingat",["Rokade lebih dulu, serang kemudian.","Saat unggul, tukar bidak yang sama nilai.","Saat tertinggal, hindari tukar dan cari komplikasi."])
+]},
+{name:"Ujian Akhir",steps:[
+ I("Siap Ujian","Enam puzzle tentang rencana sederhana. Di ujian tidak ada titik petunjuk. Nilai dihitung dari jawaban pertamamu.",EMPTY),
+ Q("Puzzle 1","Tangkap bidak yang tidak dijaga.","6k1/8/8/4b3/8/8/8/4R1K1 w - - 0 1",mvs(["e1e5"])),
+ Q("Puzzle 2","Jangan buang bentengmu. Pilih langkah yang aman.","k7/8/2p5/3n4/8/8/8/3RK3 w - - 0 1",safe({d1d5:"Pion c6 menjaga d5."})),
+ Q("Puzzle 3","Aktifkan bentengmu di kolom terbuka.","6k1/pp3ppp/8/8/8/8/PP3PPP/R5K1 w - - 0 1",mvs(["a1c1","a1d1","a1e1"])),
+ Q("Puzzle 4","Kembangkan bidak ke tengah.","rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1",mvs(["e7e5","d7d5","g8f6","b8c6","c7c5","e7e6"])),
+ Q("Puzzle 5","Amankan rajamu.","r1bqk2r/pppp1ppp/2n2n2/2b1p3/2B1P3/2N2N2/PPPP1PPP/R1BQK2R w KQkq - 6 5",mvs(["e1g1"])),
+ Q("Puzzle 6","Skakmat dalam satu langkah.","6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1",MAT),
+ score()
+]}
+]};
+BOOKS.seri=SERI;BOOKS.rencana=RENCANA;
 
 /* ===== Buku Pembukaan 1-4 ===== */
 var SF="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
