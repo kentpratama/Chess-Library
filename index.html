@@ -1018,6 +1018,11 @@
     .pzSide .pzStatus { font-size: 1.05rem; }
     .pzSide .pzBtns .btn { min-height: 48px; }
   }
+
+  /* v59: puzzle pas tengah layar (di bawah topbar) */
+  #pzPlay:not([hidden]) { min-height: calc(100dvh - 160px); padding-bottom: 0; }
+  @media (min-width: 700px) and (min-aspect-ratio: 1/1) { #pzPlay:not([hidden]) { min-height: calc(100dvh - 89px); padding-bottom: 0; } }
+  #view-puzzle > .wrap.sec { padding-block: 16px; }
 </style>
 
 </head>
