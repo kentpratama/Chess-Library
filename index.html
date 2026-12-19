@@ -1007,6 +1007,17 @@
     #pzPlay:not([hidden]) { min-height: calc(100dvh - 150px); padding-bottom: 0; }
   }
   body:has(#pzPlay:not([hidden])) .foot { margin-top: 90px; }
+
+  /* v57: papan puzzle besar, panel samping setinggi papan, font statistik profil */
+  .pfStats b { font-family: inherit; font-weight: 700; font-size: 1.3rem; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+  @media (min-width: 700px) and (min-aspect-ratio: 1/1) {
+    .pzGame { align-items: center; gap: 28px; }
+    .pzBoardCol { width: min(calc(100vw - 420px), max(380px, calc(100dvh - 190px)), 760px); }
+    .pzSide { flex: 0 0 320px; width: 320px; }
+    .pzSide .pzInfo { padding: 14px 16px; }
+    .pzSide .pzStatus { font-size: 1.05rem; }
+    .pzSide .pzBtns .btn { min-height: 48px; }
+  }
 </style>
 
 </head>
