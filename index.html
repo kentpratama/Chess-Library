@@ -79,6 +79,8 @@
   .brand { display: flex; align-items: center; gap: 8px; text-decoration: none; color: var(--ink); }
   .brand-ico { width: 28px; height: 28px; background: var(--ink); display: block; }
   .brand-name { font-family: var(--font-display); font-size: 1.45rem; line-height: 1; white-space: nowrap; }
+  .brand-name { position: relative; top: 0.12em; }
+  .brand-ico { margin-top: -1px; }
   .nav { display: flex; gap: 2px; margin-left: auto; }
   .nav a { padding: 8px 14px; border-radius: 8px; color: var(--ink-soft); text-decoration: none; font-weight: 500; font-size: 0.95rem; }
   .nav a:hover { background: rgba(var(--ink-rgb), 0.06); color: var(--ink); }
@@ -318,6 +320,7 @@
   @keyframes spinr { to { transform: rotate(360deg); } }
   .rline { margin: 0 0 8px !important; font-weight: 600; font-variant-numeric: tabular-nums; }
   #overOv .acts .btn { min-height: 40px; }
+  #pzOv .acts .btn { min-height: 40px; }
   .honest { margin: 14px 0 2px; font-size: 0.72rem; line-height: 1.25; white-space: nowrap; color: var(--ink-soft); text-align: center; }
   .pleft { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
   .caps { display: flex; align-items: center; gap: 6px; min-height: 18px; font-size: 0.78rem; font-weight: 600; color: var(--ink-soft); }
@@ -612,19 +615,33 @@
   .rlAr { width: 22px; height: 22px; fill: none; stroke: var(--ink-soft); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
   .rlD { font-weight: 700; font-size: .95rem; padding: 2px 12px; border-radius: 999px; } .rlD.up { background: #dcefe3; color: #1f6a3d; } .rlD.dn { background: #f8dcd8; color: #a3271d; } .rlD.zz { background: var(--chip); color: var(--ink-soft); }
   #overOv { padding: 8px; }
+  #pzOv { padding: 8px; }
   #overOv > .card { width: min(100%, 340px); padding: 14px 14px 12px; }
+  #pzOv > .card { width: min(100%, 340px); padding: 14px 14px 12px; }
   #overOv .rico { width: 38px; height: 38px; margin-bottom: 4px; }
+  #pzOv .rico { width: 38px; height: 38px; margin-bottom: 4px; }
   #overOv .rico svg { width: 20px; height: 20px; }
+  #pzOv .rico svg { width: 20px; height: 20px; }
   #overOv h3 { font-size: 1.35rem; margin: 0 0 2px; }
+  #pzOv h3 { font-size: 1.35rem; margin: 0 0 2px; }
   #overOv p { margin: 0 0 8px; font-size: 0.88rem; }
+  #pzOv p { margin: 0 0 8px; font-size: 0.88rem; }
   #overOv .rline { gap: 4px; margin: 0 0 10px !important; }
+  #pzOv .rline { gap: 4px; margin: 0 0 10px !important; }
   #overOv .rlCat { font-size: 0.68rem; }
+  #pzOv .rlCat { font-size: 0.68rem; }
   #overOv .rlRow { gap: 8px; padding: 4px 12px; }
+  #pzOv .rlRow { gap: 8px; padding: 4px 12px; }
   #overOv .rlRow b { font-size: 1.05rem; }
+  #pzOv .rlRow b { font-size: 1.05rem; }
   #overOv .rlAr { width: 16px; height: 16px; }
+  #pzOv .rlAr { width: 16px; height: 16px; }
   #overOv .rlD { font-size: 0.8rem; padding: 1px 10px; }
+  #pzOv .rlD { font-size: 0.8rem; padding: 1px 10px; }
   #overOv .acts { gap: 6px; }
+  #pzOv .acts { gap: 6px; }
   #overOv .acts .btn { min-height: 36px; font-size: 0.86rem; padding-inline: 6px; }
+  #pzOv .acts .btn { min-height: 36px; font-size: 0.86rem; padding-inline: 6px; }
   .anLoadL, .anLoadR { grid-template-columns: minmax(0, 1fr); box-sizing: border-box; width: 100%; overflow: hidden; }
   .anLoadL > *, .anLoadR > * { min-width: 0; max-width: 100%; box-sizing: border-box; }
   .anLoadL textarea { box-sizing: border-box; display: block; }
@@ -721,9 +738,13 @@
   /* hasil partai */
   .overlay:not([hidden]) { animation: ovIn 0.25s ease both; }
   #overOv { padding: 10px; }
+  #pzOv { padding: 10px; }
   #overOv > .card h3 { font-size: 1.45rem; }
+  #pzOv > .card h3 { font-size: 1.45rem; }
   #overOv > .card { width: min(340px, 100%); padding: 12px 12px 10px; animation: cardPop 0.5s cubic-bezier(0.2, 1.25, 0.3, 1) 0.05s both; }
+  #pzOv > .card { width: min(340px, 100%); padding: 12px 12px 10px; animation: cardPop 0.5s cubic-bezier(0.2, 1.25, 0.3, 1) 0.05s both; }
   #overOv > .card p { margin-bottom: 8px; font-size: 0.9rem; line-height: 1.4; }
+  #pzOv > .card p { margin-bottom: 8px; font-size: 0.9rem; line-height: 1.4; }
   .rico { width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; margin: 0 auto 8px; }
   .rico svg { width: 26px; height: 26px; fill: currentColor; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
   .rico.win { background: linear-gradient(145deg, #f7d96e, #d9a21b); color: #4a3200; animation: crownIn 0.7s cubic-bezier(0.2, 1.5, 0.4, 1) 0.2s both, glow 1.6s ease-out 0.9s 2; }
@@ -732,6 +753,7 @@
   .rico.lose { background: linear-gradient(145deg, #ee6a70, #c8323a); color: #fff; animation: dropIn 0.6s cubic-bezier(0.3, 1.4, 0.5, 1) 0.15s both, shake 0.5s ease-in-out 0.7s; }
   .rico.tie { background: linear-gradient(145deg, #9fb4d6, #6b86b3); color: #fff; animation: dropIn 0.6s cubic-bezier(0.3, 1.4, 0.5, 1) 0.15s both, rock 1.6s ease-in-out 0.8s 2; }
   #overOv > .card h3 { margin: 0 0 4px; }
+  #pzOv > .card h3 { margin: 0 0 4px; }
   #boardWrap.fx-lose::after { content: ""; position: absolute; inset: 0; z-index: 9; pointer-events: none; background: radial-gradient(ellipse at center, rgba(200, 50, 58, 0) 45%, rgba(200, 50, 58, 0.45) 100%); animation: redPulse 1.6s ease-out both; }
   #boardWrap.fx-lose .board { animation: boardShake 0.5s ease-in-out both; }
   #boardWrap.fx-draw::after { content: ""; position: absolute; inset: 0; z-index: 9; pointer-events: none; background: radial-gradient(ellipse at center, rgba(110, 140, 190, 0) 40%, rgba(110, 140, 190, 0.3) 100%); animation: redPulse 1.8s ease-out both; }
@@ -885,8 +907,8 @@
   :root[data-theme="dark"] {
     color-scheme: dark;
     --bg: #12151c; --surface: #1b2029; --ink: #eceae3; --ink-soft: #a9afbd; --line: #2f3646; --line-strong: #46506a;
-    --accent: #d4596b; --accent-deep: #bd4657; --on-accent: #fff; --dot: rgba(255, 255, 255, 0.34);
-    --hl-sel: rgba(212, 89, 107, 0.42); --ink-rgb: 236, 234, 227; --accent-rgb: 212, 89, 107;
+    --accent: #d4596b; --accent-deep: #bd4657; --on-accent: #fff;
+    --ink-rgb: 236, 234, 227; --accent-rgb: 212, 89, 107;
     --sel-bg: #2b2029; --chip: #262c39; --chip-on-bg: #1e3a29; --chip-on-fg: #8fd9a2; --link-line: #d4596b; --shelf: #6d5738; --field: #222833;
   }
   :root[data-theme="dark"] .tnCh.ph-reg { background: #1e3a29; color: #8fd9a2; } :root[data-theme="dark"] .tnCh.ph-run { background: #3d3217; color: #f0cf7c; }
@@ -964,6 +986,27 @@
   :root[data-theme="dark"] .pfHero{background:linear-gradient(135deg,#8c2a3a,#3a0d17)}
   :root[data-theme="dark"] .book::after{background:repeating-linear-gradient(0deg,#9a927a 0 2px,#6a6452 2px 3px)}
   :root[data-theme="dark"] .book{filter:brightness(.92) saturate(.95)}
+
+  /* v55: puzzle & baca buku di tengah, jarak footer, animasi */
+  #pzPlay:not([hidden]) { display: flex; align-items: center; min-height: calc(100vh - 250px); padding-bottom: 28px; }
+  #pzPlay .pzGame { width: 100%; }
+  @media (min-width: 700px) and (min-aspect-ratio: 1/1) {
+    #pzPlay:not([hidden]) { min-height: calc(100vh - 230px); padding-bottom: 40px; }
+    .pzGame { align-items: center; }
+    .pzBoardCol { width: min(calc(100vw - 460px), calc(100vh - 270px), 680px); }
+  }
+  @media (min-width: 821px) { .bkReader { align-items: center; min-height: calc(100vh - 120px); padding-block: 20px 100px; } }
+
+  /* v56: tengah vertikal + jarak credit */
+  @media (min-width: 821px) {
+    .bkReader { align-items: center; min-height: calc(100vh - 132px); min-height: calc(100dvh - 132px); padding-block: 0; }
+    .bkBw { width: min(100%, max(320px, calc(100vh - 190px))); width: min(100%, max(320px, calc(100dvh - 190px))); }
+  }
+  @media (min-width: 700px) and (min-aspect-ratio: 1/1) {
+    .pzBoardCol { width: min(calc(100vw - 460px), max(340px, calc(100dvh - 250px)), 680px); }
+    #pzPlay:not([hidden]) { min-height: calc(100dvh - 150px); padding-bottom: 0; }
+  }
+  body:has(#pzPlay:not([hidden])) .foot { margin-top: 90px; }
 </style>
 
 </head>
@@ -4304,7 +4347,7 @@ return {route:route,weight:weight,books:function(){return BOOKS;},cats:function(
       '<button class="fcard pzAutoC" id="pzAuto" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h3v2a1.5 1.5 0 0 0 3 0V4h3v4h-2a1.5 1.5 0 0 0 0 3h2v5h-4v-2a1.5 1.5 0 0 0-3 0v2H5v-4h2a1.5 1.5 0 0 0 0-3H5V4z"/></svg><h3>Puzzle Adaptif</h3><p>Soal dipilih otomatis dari semua tema, paling dekat dengan ratingmu. Ratingmu naik atau turun di setiap soal.</p></button>' +
       '<h2 class="pzH">Latihan Per Tema</h2><div class="feat" id="pzThemes"></div></div>' +
       '<div id="pzPlay" hidden><div class="pzGame"><div class="pzBoardCol"><div class="boardWrap" id="pzWrap"><div class="board" id="pzBoard" aria-label="Papan puzzle"></div>' +
-      '<div class="overlay" id="pzOv" hidden><div class="card"><div class="rico" id="pzIco" aria-hidden="true"></div><h3 id="pzResT"></h3><p id="pzResR"></p><div class="acts"><button class="btn primary" id="pzNext" type="button">Berikutnya</button><button class="btn" id="pzRetry" type="button">Coba Lagi</button><button class="btn" id="pzSol2" type="button">Lihat Solusi</button><button class="btn" id="pzMenu2" type="button">Menu Puzzle</button></div></div></div></div></div>' +
+      '<div class="overlay" id="pzOv" hidden><div class="card"><div class="rico" id="pzIco" aria-hidden="true"></div><h3 id="pzResT"></h3><p id="pzResR"></p><p class="rline" id="pzRl" hidden></p><div class="acts"><button class="btn primary" id="pzNext" type="button">Berikutnya</button><button class="btn" id="pzRetry" type="button">Coba Lagi</button><button class="btn" id="pzSol2" type="button">Lihat Solusi</button><button class="btn" id="pzMenu2" type="button">Menu Puzzle</button></div></div></div></div></div>' +
       '<div class="pzSide"><div class="pzInfo"><span class="pzKing" id="pzKing"><span class="pc"></span></span><div class="pzIt"><b id="pzTurn">Bersiap</b><span id="pzThemeName"></span></div><div class="pzRt"><span>Rating</span><b id="pzRate2"></b></div></div><p class="pzStatus" id="pzStatus" aria-live="polite"></p>' +
       '<div class="pzBtns"><button class="btn" id="pzHint" type="button">Petunjuk</button><button class="btn" id="pzSol" type="button">Lihat Solusi</button><button class="btn" id="pzBack" type="button">Menu Puzzle</button></div>' +
       '</div></div></div></div>';
@@ -5856,7 +5899,7 @@ return {route:route,weight:weight,books:function(){return BOOKS;},cats:function(
     setTimeout(function () {
       if (!PZ.cur || PZ.cur.p !== p) return;
       if (m0) { PZ.last = [m0 & 127, (m0 >> 7) & 127]; pos.make(m0); sfx('move'); }
-      PZ.cur.busy = false; pzRender(); pzStatus('turn');
+      PZ.cur.busy = false; pzRender(); if (m0) pzSlide(PZ.last[0], PZ.last[1]); pzStatus('turn');
     }, 600);
   }
   function pzStatus(k, extra) {
@@ -5866,9 +5909,9 @@ return {route:route,weight:weight,books:function(){return BOOKS;},cats:function(
       $('pzKing').firstChild.className = 'pc ' + (wh ? 'wK' : 'bK');
       $('pzTurn').textContent = (wh ? 'Putih' : 'Hitam') + ' Jalan';
     }
-    if (k === 'turn' && c) t = 'Giliranmu. Cari langkah terbaik.';
-    else if (k === 'bad') t = 'Bukan langkah itu. Coba lagi.';
-    else if (k === 'ok') t = 'Benar! Lanjutkan.';
+    if (k === 'turn' && c) t = 'Giliranmu.';
+    else if (k === 'bad') t = 'Salah langkah.';
+    else if (k === 'ok') t = 'Benar!';
     else if (extra) t = extra;
     $('pzStatus').textContent = t;
   }
@@ -5912,20 +5955,31 @@ return {route:route,weight:weight,books:function(){return BOOKS;},cats:function(
     var ms = pos.legalMoves(), i; for (i = 0; i < ms.length; i++) if (pzAccept(ms[i])) return ms[i];
     return 0;
   }
-  function pzFail() {
+  function pzFail(why) {
     var c = PZ.cur; if (c.fail) return;
-    c.fail = true; c.res = rApply('puzzle', c.p.r, 0);
+    c.fail = true; c.why = why || 'salah'; c.res = rApply('puzzle', c.p.r, 0);
     $('pzRate').textContent = $('pzRate2').textContent = rShow(rLoad('puzzle'));
+  }
+  function pzSlide(a, b) {
+    var fi = -1, ti = -1, k, q;
+    for (k = 0; k < 64; k++) { q = +pzCells[k].dataset.sq; if (q === a) fi = k; if (q === b) ti = k; }
+    var pe = ti >= 0 && pzCells[ti].querySelector('.pc');
+    if (pe && fi >= 0 && pe.animate && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      pe.style.zIndex = 4;
+      var an = pe.animate([{ transform: 'translate(' + ((fi % 8) - (ti % 8)) * 100 + '%,' + (((fi / 8) | 0) - ((ti / 8) | 0)) * 100 + '%)' }, { transform: 'none' }], { duration: 180, easing: 'ease-out' });
+      an.onfinish = function () { pe.style.zIndex = ''; };
+    }
   }
   function pzPlay(m, byUser) {
     var c = PZ.cur; c.pos.make(m); PZ.last = [m & 127, (m >> 7) & 127]; PZ.sel = -1; PZ.dests = {}; PZ.hl = null; sfx('move'); pzRender();
+    pzSlide(PZ.last[0], PZ.last[1]);
   }
   function pzFinish() {
     var c = PZ.cur; c.over = true; c.busy = false;
     if (!c.fail) { c.res = rApply('puzzle', c.p.r, 1); $('pzRate').textContent = $('pzRate2').textContent = rShow(rLoad('puzzle')); }
     var d = c.res ? c.res.d : 0;
     $('pzHint').disabled = true; $('pzSol').disabled = true;
-    pzStatus('', c.fail ? 'Pakai petunjuk, lihat solusi, atau salah langkah dihitung gagal.' : 'Mantap, semua langkah tepat.');
+    pzStatus('', c.fail ? 'Dihitung gagal.' : 'Benar semua.');
     setTimeout(function () { if (PZ.cur === c) pzPop(c.fail ? 'lose' : 'win', false); }, 550);
   }
   function pzClosePop() {
@@ -5933,10 +5987,19 @@ return {route:route,weight:weight,books:function(){return BOOKS;},cats:function(
   }
   function pzPop(kind, retry) {
     var c = PZ.cur; if (!c) return;
-    var d = c.res ? c.res.d : 0, w = kind === 'win';
+    var w = kind === 'win', rs = c.res, why = { salah: 'salah langkah', petunjuk: 'memakai petunjuk', solusi: 'melihat solusi' }[c.why] || 'salah langkah';
     $('pzIco').className = 'rico ' + (w ? 'win' : 'lose'); $('pzIco').innerHTML = ICONS[w ? 'win' : 'lose'];
-    $('pzResT').textContent = w ? 'Puzzle Benar' : (retry ? 'Langkah Salah' : 'Puzzle Gagal');
-    $('pzResR').textContent = 'Puzzle ' + c.p.r + ' \u00b7 Ratingmu ' + rShow(rLoad('puzzle')) + ' (' + sgn(d) + ')';
+    $('pzResT').textContent = w ? 'Puzzle Benar' : (retry ? 'Langkah Salah' : 'Selesai, Dihitung Gagal');
+    $('pzResR').textContent = w ? 'Semua langkah tepat tanpa bantuan.'
+      : retry ? 'Puzzle ini sudah dihitung gagal dan ratingmu turun. Coba lagi tanpa penalti tambahan, atau lihat solusinya.'
+      : 'Puzzle selesai, tapi tetap dihitung gagal karena kamu ' + why + '.';
+    var el = $('pzRl');
+    if (rs) {
+      el.hidden = false;
+      el.innerHTML = '<span class="rlCat">Puzzle ' + c.p.r + '</span><span class="rlRow"><b class="rlOld">' + rs.b + (rs.n - 1 < 10 ? '?' : '') + '</b><svg class="rlAr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><b class="rlNew">' + rs.b + (rs.n < 10 ? '?' : '') + '</b></span><span class="rlD ' + (rs.d > 0 ? 'up' : rs.d < 0 ? 'dn' : 'zz') + '">' + sgn(rs.d) + '</span>';
+      var nw = el.querySelector('.rlNew'), t0 = performance.now(), prov = rs.n < 10 ? '?' : '';
+      (function step(now) { var f = Math.min(1, (now - t0) / 700), v = Math.round(rs.b + (rs.a - rs.b) * f); nw.textContent = v + prov; if (f < 1 && !el.hidden) requestAnimationFrame(step); })(t0);
+    } else el.hidden = true;
     $('pzRetry').hidden = !retry; $('pzSol2').hidden = !retry; $('pzNext').hidden = retry;
     var wr = $('pzWrap'); wr.classList.remove('fx-win', 'fx-lose'); void wr.offsetWidth; wr.classList.add(w ? 'fx-win' : 'fx-lose');
     $('pzOv').hidden = false;
@@ -5962,7 +6025,7 @@ return {route:route,weight:weight,books:function(){return BOOKS;},cats:function(
     ms.sort(function (a, b) { return (((b >> 14) & 7) === 5) - (((a >> 14) & 7) === 5); }); // ratu dulu
     for (i = 0; i < ms.length; i++) if (pzAccept(ms[i])) { pick = ms[i]; break; }
     if (pick) { pzAfterUser(pick); return true; }
-    c.busy = true; pzFail(); pzStatus('bad'); PZ.sel = -1; PZ.dests = {}; pzRender();
+    c.busy = true; pzFail('salah'); pzStatus('bad'); PZ.sel = -1; PZ.dests = {}; pzRender();
     var el = pzCells.filter(function (x) { return +x.dataset.sq === to; })[0];
     if (el) el.classList.add('bad');
     setTimeout(function () { if (PZ.cur !== c) return; c.busy = false; pzRender(); if (!c.over) pzPop('lose', true); }, 450);
@@ -5981,7 +6044,7 @@ return {route:route,weight:weight,books:function(){return BOOKS;},cats:function(
   }
   function pzSolution() {
     var c = PZ.cur; if (!c || c.busy || c.over) return;
-    pzFail(); c.busy = true; PZ.sel = -1; PZ.dests = {}; PZ.hl = null;
+    pzFail('solusi'); c.busy = true; PZ.sel = -1; PZ.dests = {}; PZ.hl = null;
     (function step() {
       if (PZ.cur !== c) return;
       var m = pzSolveMoves();
@@ -5997,9 +6060,9 @@ return {route:route,weight:weight,books:function(){return BOOKS;},cats:function(
   function pzHint() {
     var c = PZ.cur; if (!c || c.busy || c.over) return;
     var m = pzSolveMoves(); if (!m) return;
-    pzFail(); c.hint++;
+    pzFail('petunjuk'); c.hint++;
     PZ.hl = c.hint === 1 ? [m & 127] : [m & 127, (m >> 7) & 127];
-    pzStatus('', c.hint === 1 ? 'Petunjuk: gerakkan bidak yang disorot. Dihitung gagal.' : 'Petunjuk: langkahnya ke kotak yang disorot. Dihitung gagal.');
+    pzStatus('', c.hint === 1 ? 'Gerakkan bidak yang disorot.' : 'Langkahnya ke kotak yang disorot.');
     pzRender();
   }
   (function () {
