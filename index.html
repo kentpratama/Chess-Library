@@ -691,7 +691,7 @@
   .board .pc.mine { touch-action: none; }
   .pc.lift { opacity: 0.25; }
   .mini .pc, .color .pc, .promoRow .pc, .opt .pc { cursor: default; }
-  .ghost { position: fixed; z-index: 50; pointer-events: none; transform: translate(-50%, -54%); filter: drop-shadow(0 6px 5px rgba(0, 0, 0, 0.35)); }
+  .ghost { position: fixed; z-index: 200; /* di atas mode fokus (z-index 60) */ pointer-events: none; transform: translate(-50%, -54%); filter: drop-shadow(0 6px 5px rgba(0, 0, 0, 0.35)); }
   .draw { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 5; pointer-events: none; }
   .draw.drawc { display: none; }
   .mkr { position: absolute; inset: 5%; border-radius: 50%; border: 0.8cqw solid var(--mark); opacity: 0.8; pointer-events: none; z-index: 0; }
@@ -5234,6 +5234,8 @@ return {route:route,weight:weight,books:function(){return BOOKS;},cats:function(
   if (!$('view-play').hidden && !G && !srch) { renderRank(); showSetupOnly(); }
   /* ---------- Turnamen ---------- */
   var TITLES = [{ k: 'PM', n: 'Pawn Master', r: 1000, b: 5 }, { k: 'NM', n: 'Knight Master', r: 1250, b: 15 }, { k: 'BM', n: 'Bishop Master', r: 1500, b: 25 }, { k: 'RM', n: 'Rook Master', r: 1750, b: 35 }, { k: 'QM', n: 'Queen Master', r: 2000, b: 45 }, { k: 'KM', n: 'King Master', r: 2300, b: 50 }, { k: 'EM', n: 'Emperor Master', r: 2600, b: 55 }];
+  /* nama pemain di layar: nick akun kalau sudah masuk, kalau belum tetap 'Kamu' */
+  function meNick() { var n = ''; try { n = ACC.user ? ((ACC.prof && ACC.prof.username) || ACC.user.displayName || '') : ''; } catch (e) { n = ''; } return n || 'Kamu'; }
   function myTitle() { try { return +localStorage.getItem('chessbook.title') || 0; } catch (e) { return 0; } }
   function setMyTitle(t) { if (t > myTitle()) { try { localStorage.setItem('chessbook.title', String(t)); } catch (e) { /* abaikan */ } } }
   function tBonus(t) { return t ? TITLES[t - 1].b : 0; }
@@ -5309,7 +5311,7 @@ return {route:route,weight:weight,books:function(){return BOOKS;},cats:function(
       var p = 0, n = 0; b.sched.forEach(function (g) { if (g[0] <= el) { p += g[1]; n++; } });
       return { name: b.name, pts: p, n: n, t: b.title };
     });
-    if (st.reg) { var g = st.games || [], pp = 0; g.forEach(function (x) { pp += x.p || 0; }); rows.push({ name: 'Kamu', pts: pp, n: g.length, me: true, t: myTitle() }); }
+    if (st.reg) { var g = st.games || [], pp = 0; g.forEach(function (x) { pp += x.p || 0; }); rows.push({ name: meNick(), pts: pp, n: g.length, me: true, t: myTitle() }); }
     rows.sort(function (a, b) { return b.pts - a.pts || a.n - b.n || (a.me ? -1 : b.me ? 1 : 0) || (a.name < b.name ? -1 : 1); });
     return rows;
   }
@@ -5328,7 +5330,7 @@ return {route:route,weight:weight,books:function(){return BOOKS;},cats:function(
     var bots = tnBots(ev), rng = tnRng(tnHash(ev.id + '|slots')), slots = [], i, now = tnNow();
     for (i = 0; i < 16; i++) slots.push(i);
     for (i = 15; i > 0; i--) { var j = Math.floor(rng() * (i + 1)), t = slots[i]; slots[i] = slots[j]; slots[j] = t; }
-    var parts = slots.map(function (bi) { return bi === 15 && st.reg ? { name: 'Kamu', elo: st.r, me: true, title: myTitle() } : { name: bots[bi].name, elo: bots[bi].elo, str: bots[bi].str, title: bots[bi].title }; });
+    var parts = slots.map(function (bi) { return bi === 15 && st.reg ? { name: meNick(), elo: st.r, me: true, title: myTitle() } : { name: bots[bi].name, elo: bots[bi].elo, str: bots[bi].str, title: bots[bi].title }; });
     return tnKOCore(ev, st, parts);
   }
   function tnKOCore(ev, st, parts) {
@@ -5650,7 +5652,7 @@ return {route:route,weight:weight,books:function(){return BOOKS;},cats:function(
     var bots = cupBots(ev), rng = tnRng(tnHash(ev.id + '|slots')), slots = [], i, now = tnNow();
     for (i = 0; i < 32; i++) slots.push(i);
     for (i = 31; i > 0; i--) { var j = Math.floor(rng() * (i + 1)), t = slots[i]; slots[i] = slots[j]; slots[j] = t; }
-    var parts = slots.map(function (bi) { return bi === 31 && st.reg ? { name: 'Kamu', elo: st.r, me: true, title: myTitle(), str: 0 } : { name: bots[bi].name, elo: bots[bi].elo, str: bots[bi].str, title: bots[bi].title }; });
+    var parts = slots.map(function (bi) { return bi === 31 && st.reg ? { name: meNick(), elo: st.r, me: true, title: myTitle(), str: 0 } : { name: bots[bi].name, elo: bots[bi].elo, str: bots[bi].str, title: bots[bi].title }; });
     var groups = [], g, d, k, allDone = true;
     for (g = 0; g < 8; g++) {
       var idx = [4 * g, 4 * g + 1, 4 * g + 2, 4 * g + 3], tab = idx.map(function (x) { return { i: x, pts: 0, w: 0, n: 0, h2h: {} }; }), ms = [];
@@ -5824,7 +5826,7 @@ return {route:route,weight:weight,books:function(){return BOOKS;},cats:function(
     var rows = lbList(LB_TAB), my = rLoad(LB_TAB), h = '<a class="btn tnBack" href="#lainnya">Kembali</a><h1 class="h-page">Leaderboard</h1><div class="seg lbTabs">';
     ['bullet', 'blitz', 'rapid'].forEach(function (m) { h += '<button type="button" class="opt txt' + (m === LB_TAB ? ' on' : '') + '" data-lb="' + m + '" aria-pressed="' + (m === LB_TAB) + '">' + CATN[m] + '</button>'; });
     h += '</div>';
-    if (my && my.n >= 10 && my.r > rows[9].rating) rows.push({ name: 'Kamu', rating: my.r, title: myTitle(), me: true });
+    if (my && my.n >= 10 && my.r > rows[9].rating) rows.push({ name: meNick(), rating: my.r, title: myTitle(), me: true });
     rows.sort(function (a, b) { return b.rating - a.rating; });
     h += '<table class="tnT lbT"><thead><tr><th>No</th><th>Gelar</th><th>Nama</th><th>Rating</th></tr></thead><tbody>';
     rows.slice(0, 10).forEach(function (r, i) { h += '<tr' + (r.me ? ' class="me"' : '') + '><td>' + (i + 1) + '</td><td>' + (r.title ? ttI(r.title) : '') + '</td><td>' + tnEsc(r.name) + '</td><td>' + r.rating + '</td></tr>'; });
@@ -6799,7 +6801,7 @@ return {route:route,weight:weight,books:function(){return BOOKS;},cats:function(
     $('anHist').addEventListener('click', function (e) {
       var b = e.target.closest('.anH'); if (!b) return;
       var g = loadGames().filter(function (x) { return x.id === b.dataset.id; })[0]; if (!g) return;
-      anLoad({ start: E.START_FEN, ucis: g.u, names: { w: g.h === 0 ? 'Kamu' : g.on, b: g.h === 1 ? 'Kamu' : g.on }, bad: null }, g.h === 1 ? 1 : 0);
+      anLoad({ start: E.START_FEN, ucis: g.u, names: { w: g.h === 0 ? meNick() : g.on, b: g.h === 1 ? meNick() : g.on }, bad: null }, g.h === 1 ? 1 : 0);
       window.scrollTo(0, 0);
     });
     function stash() { if (!G || !G.recs.length) return; try { sessionStorage.setItem('chessbook.analGame', JSON.stringify({ u: G.recs.map(function (r) { return r.uci; }), h: G.human, n: { w: G.human === 0 ? 'Kamu' : (G.on || 'Bot'), b: G.human === 1 ? 'Kamu' : (G.on || 'Bot') } })); } catch (e) { /* abaikan */ } }
@@ -7182,7 +7184,7 @@ return {route:route,weight:weight,books:function(){return BOOKS;},cats:function(
     marks.ar = []; marks.ci = []; marks.pre = null;
     $('oppName').textContent = G.on + ' \u00b7 ' + G.elo;
     $('oppSw').className = 'swatch ' + (humanColor === 0 ? 'b' : 'w');
-    $('meName').textContent = 'Kamu' + (G.cat ? ' \u00b7 ' + rShow(rLoad(G.cat)) : ''); nameTitles(G.ot);
+    $('meName').textContent = meNick() + (G.cat ? ' \u00b7 ' + rShow(rLoad(G.cat)) : ''); nameTitles(G.ot);
     $('meSw').className = 'swatch ' + (humanColor === 0 ? 'w' : 'b');
     $('setupView').hidden = true; $('gameView').hidden = false;
     elOver.hidden = true; elPromo.hidden = true;
@@ -7211,7 +7213,7 @@ return {route:route,weight:weight,books:function(){return BOOKS;},cats:function(
     var L = LEVELS[(rec.l || 1) - 1] || LEVELS[0];
     $('oppName').textContent = rec.on ? rec.on + ' \u00b7 ' + rec.oe : 'Level ' + L.id + ' \u00b7 Elo ' + L.elo;
     $('oppSw').className = 'swatch ' + (rec.h === 0 ? 'b' : 'w');
-    $('meName').textContent = 'Kamu'; nameTitles(rec.ot | 0);
+    $('meName').textContent = meNick(); nameTitles(rec.ot | 0);
     $('meSw').className = 'swatch ' + (rec.h === 0 ? 'w' : 'b');
     $('setupView').hidden = true; $('gameView').hidden = false;
     elOver.hidden = true; elPromo.hidden = true;
