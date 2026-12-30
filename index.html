@@ -1086,8 +1086,82 @@
     body.focus .caps .cg .pc:last-child { margin-bottom: 0; }
     body.focus .caps .cd { margin: 2px 0 0; padding: 2px 5px; }
   }
+
+  html.i18n-wait body { visibility: hidden; }
+  html.i18n-wait .brand-ico { visibility: visible; }
+
+  /* ===== v75: kedalaman, cahaya, dan respons tombol ===== */
+  html::before { content: ""; position: fixed; inset: 0; z-index: -2; pointer-events: none;
+    background: radial-gradient(60% 45% at 8% 0%, rgba(122, 31, 43, 0.11), transparent 70%), radial-gradient(50% 45% at 100% 18%, rgba(214, 160, 60, 0.14), transparent 70%), radial-gradient(70% 50% at 55% 108%, rgba(96, 132, 84, 0.13), transparent 70%); }
+  :root[data-theme="dark"]::before { background: radial-gradient(60% 45% at 8% 0%, rgba(212, 89, 107, 0.17), transparent 70%), radial-gradient(50% 45% at 100% 18%, rgba(214, 160, 60, 0.09), transparent 70%), radial-gradient(70% 50% at 55% 108%, rgba(84, 120, 190, 0.14), transparent 70%); }
+  :root { --lift: 0 1px 2px rgba(60, 40, 20, 0.07), 0 8px 22px -10px rgba(60, 40, 20, 0.22); }
+  :root[data-theme="dark"] { --lift: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 2px 4px rgba(0, 0, 0, 0.35), 0 14px 30px -14px rgba(0, 0, 0, 0.8); }
+  .play-card, .sgroup, .shelfcard, .fcard, .card, .pzInfo, .pfCard, .tnCard, .anSum, .anMoves, .anEval, .opening, .resume, .bkPanel, .srch { box-shadow: var(--lift); }
+  .shelfcard, button.fcard, .tnCard { transition: translate 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease, scale 0.12s ease; }
+  @media (hover: hover) { .shelfcard:hover, button.fcard:hover, .tnCard:hover { translate: 0 -3px; box-shadow: var(--lift), 0 16px 30px -16px rgba(var(--accent-rgb), 0.55); border-color: rgba(var(--accent-rgb), 0.45); } }
+  .topbar { box-shadow: 0 6px 18px -14px rgba(0, 0, 0, 0.45); }
+  .btn { box-shadow: 0 1px 0 rgba(255, 255, 255, 0.35) inset, 0 2px 6px -3px rgba(0, 0, 0, 0.28); }
+  :root[data-theme="dark"] .btn { box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06) inset, 0 3px 8px -3px rgba(0, 0, 0, 0.7); }
+  .btn.primary { background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0) 55%, rgba(0, 0, 0, 0.12)); box-shadow: 0 6px 16px -7px rgba(var(--accent-rgb), 0.8); }
+  .btn:disabled { box-shadow: none; }
+  button:not(:disabled):not(.sq):active, .nav a:active { scale: 0.96; }
+  .tapfx { position: fixed; z-index: 190; pointer-events: none; overflow: hidden; }
+  .tapfx i { position: absolute; border-radius: 50%; background: rgba(var(--accent-rgb), 0.26); transform: scale(0); animation: tapfx 0.42s ease-out forwards; }
+  .tapfx.lt i { background: rgba(255, 255, 255, 0.4); }
+  @keyframes tapfx { to { transform: scale(1); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .tapfx { display: none; } button:active, .nav a:active { scale: 1; } .shelfcard, button.fcard, .tnCard { transition: none; } }
+  .themeSeg.lgSeg { grid-template-columns: repeat(3, 1fr); }
+  .themeSeg.lgSeg button { position: relative; flex-direction: column; gap: 8px; padding: 14px 6px 12px; font-size: 0.85rem; }
+  .lgSeg .lgIc { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: var(--chip); font-weight: 800; font-size: 0.85rem; letter-spacing: 0.04em; transition: background 0.15s, color 0.15s; }
+  .lgSeg button.on .lgIc { background: var(--accent); color: var(--on-accent); box-shadow: 0 5px 14px -5px rgba(var(--accent-rgb), 0.9); }
+  .lgSeg button.on::after { content: "\2713"; position: absolute; top: 6px; right: 9px; font-size: 0.8rem; font-weight: 800; }
+
+  /* ===== v76: kartu rating, tombol, dan area kosong ===== */
+  :root { --pN: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHN0eWxlPSJjb2xvci1zY2hlbWU6bGlnaHQgb25seSIgd2lkdGg9IjQ1IiBoZWlnaHQ9IjQ1IiB2aWV3Qm94PSIwIDAgNDUgNDUiPjxnIGZpbGw9Im5vbmUiIGZpbGwtcnVsZT0iZXZlbm9kZCIgc3Ryb2tlPSIjMDAwIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS13aWR0aD0iMS41Ij48cGF0aCBmaWxsPSIjMDAwIiBkPSJNMjIgMTBjMTAuNSAxIDE2LjUgOCAxNiAyOUgxNWMwLTkgMTAtNi41IDgtMjEiLz48cGF0aCBmaWxsPSIjMDAwIiBkPSJNMjQgMThjLjM4IDIuOTEtNS41NSA3LjM3LTggOS0zIDItMi44MiA0LjM0LTUgNC0xLjA0LS45NCAxLjQxLTMuMDQgMC0zLTEgMCAuMTkgMS4yMy0xIDItMSAwLTQgMS00LTQgMC0yIDYtMTIgNi0xMnMxLjg5LTEuOSAyLTMuNWMtLjczLTEtLjUtMi0uNS0zIDEtMSAzIDIuNSAzIDIuNWgycy43OC0yIDIuNS0zYzEgMCAxIDMgMSAzIi8+PHBhdGggZmlsbD0iI2VjZWNlYyIgc3Ryb2tlPSIjZWNlY2VjIiBkPSJNOS41IDI1LjVhLjUuNSAwIDEgMS0xIDAgLjUuNSAwIDEgMSAxIDBtNS40My05Ljc1YS41IDEuNSAzMCAxIDEtLjg2LS41LjUgMS41IDMwIDEgMSAuODYuNSIvPjxwYXRoIGZpbGw9IiNlY2VjZWMiIHN0cm9rZT0ibm9uZSIgZD0ibTI0LjU1IDEwLjQtLjQ1IDEuNDUuNS4xNWMzLjE1IDEgNS42NSAyLjQ5IDcuOSA2Ljc1UzM1Ljc1IDI5LjA2IDM1LjI1IDM5bC0uMDUuNWgyLjI1bC4wNS0uNWMuNS0xMC4wNi0uODgtMTYuODUtMy4yNS0yMS4zNHMtNS43OS02LjY0LTkuMTktNy4xNnoiLz48L2c+PC9zdmc+"); --pQ: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHN0eWxlPSJjb2xvci1zY2hlbWU6bGlnaHQgb25seSIgd2lkdGg9IjQ1IiBoZWlnaHQ9IjQ1IiB2aWV3Qm94PSIwIDAgNDUgNDUiPjxnIGZpbGwtcnVsZT0iZXZlbm9kZCIgc3Ryb2tlPSIjMDAwIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS13aWR0aD0iMS41Ij48ZyBzdHJva2U9Im5vbmUiPjxjaXJjbGUgY3g9IjYiIGN5PSIxMiIgcj0iMi43NSIvPjxjaXJjbGUgY3g9IjE0IiBjeT0iOSIgcj0iMi43NSIvPjxjaXJjbGUgY3g9IjIyLjUiIGN5PSI4IiByPSIyLjc1Ii8+PGNpcmNsZSBjeD0iMzEiIGN5PSI5IiByPSIyLjc1Ii8+PGNpcmNsZSBjeD0iMzkiIGN5PSIxMiIgcj0iMi43NSIvPjwvZz48cGF0aCBzdHJva2UtbGluZWNhcD0iYnV0dCIgZD0iTTkgMjZjOC41LTEuNSAyMS0xLjUgMjcgMGwyLjUtMTIuNUwzMSAyNWwtLjMtMTQuMS01LjIgMTMuNi0zLTE0LjUtMyAxNC41LTUuMi0xMy42TDE0IDI1IDYuNSAxMy41eiIvPjxwYXRoIHN0cm9rZS1saW5lY2FwPSJidXR0IiBkPSJNOSAyNmMwIDIgMS41IDIgMi41IDQgMSAxLjUgMSAxIC41IDMuNS0xLjUgMS0xLjUgMi41LTEuNSAyLjUtMS41IDEuNS41IDIuNS41IDIuNSA2LjUgMSAxNi41IDEgMjMgMCAwIDAgMS41LTEgMC0yLjUgMCAwIC41LTEuNS0xLTIuNS0uNS0yLjUtLjUtMiAuNS0zLjUgMS0yIDIuNS0yIDIuNS00LTguNS0xLjUtMTguNS0xLjUtMjcgMHoiLz48cGF0aCBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0iYnV0dCIgZD0iTTExIDM4LjVhMzUgMzUgMSAwIDAgMjMgMCIvPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2VjZWNlYyIgZD0iTTExIDI5YTM1IDM1IDEgMCAxIDIzIDBtLTIxLjUgMi41aDIwbS0yMSAzYTM1IDM1IDEgMCAwIDIyIDBtLTIzIDNhMzUgMzUgMSAwIDAgMjQgMCIvPjwvZz48L3N2Zz4="); --pB: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHN0eWxlPSJjb2xvci1zY2hlbWU6bGlnaHQgb25seSIgd2lkdGg9IjQ1IiBoZWlnaHQ9IjQ1IiB2aWV3Qm94PSIwIDAgNDUgNDUiPjxnIGZpbGw9Im5vbmUiIGZpbGwtcnVsZT0iZXZlbm9kZCIgc3Ryb2tlPSIjMDAwIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS13aWR0aD0iMS41Ij48ZyBmaWxsPSIjMDAwIiBzdHJva2UtbGluZWNhcD0iYnV0dCI+PHBhdGggZD0iTTkgMzZjMy40LTEgMTAuMS40IDEzLjUtMiAzLjQgMi40IDEwLjEgMSAxMy41IDIgMCAwIDEuNi41IDMgMi0uNyAxLTEuNiAxLTMgLjUtMy40LTEtMTAuMS41LTEzLjUtMS0zLjQgMS41LTEwLjEgMC0xMy41IDEtMS40LjUtMi4zLjUtMy0uNSAxLjQtMiAzLTIgMy0yeiIvPjxwYXRoIGQ9Ik0xNSAzMmMyLjUgMi41IDEyLjUgMi41IDE1IDAgLjUtMS41IDAtMiAwLTIgMC0yLjUtMi41LTQtMi41LTQgNS41LTEuNSA2LTExLjUtNS0xNS41LTExIDQtMTAuNSAxNC01IDE1LjUgMCAwLTIuNSAxLjUtMi41IDQgMCAwLS41LjUgMCAyeiIvPjxwYXRoIGQ9Ik0yNSA4YTIuNSAyLjUgMCAxIDEtNSAwIDIuNSAyLjUgMCAxIDEgNSAweiIvPjwvZz48cGF0aCBzdHJva2U9IiNlY2VjZWMiIHN0cm9rZS1saW5lam9pbj0ibWl0ZXIiIGQ9Ik0xNy41IDI2aDEwTTE1IDMwaDE1bS03LjUtMTQuNXY1TTIwIDE4aDUiLz48L2c+PC9zdmc+"); --pR: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHN0eWxlPSJjb2xvci1zY2hlbWU6bGlnaHQgb25seSIgd2lkdGg9IjQ1IiBoZWlnaHQ9IjQ1IiB2aWV3Qm94PSIwIDAgNDUgNDUiPjxnIGZpbGwtcnVsZT0iZXZlbm9kZCIgc3Ryb2tlPSIjMDAwIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS13aWR0aD0iMS41Ij48cGF0aCBzdHJva2UtbGluZWNhcD0iYnV0dCIgZD0iTTkgMzloMjd2LTNIOXptMy41LTcgMS41LTIuNWgxN2wxLjUgMi41em0tLjUgNHYtNGgyMXY0eiIvPjxwYXRoIHN0cm9rZS1saW5lY2FwPSJidXR0IiBzdHJva2UtbGluZWpvaW49Im1pdGVyIiBkPSJNMTQgMjkuNXYtMTNoMTd2MTN6Ii8+PHBhdGggc3Ryb2tlLWxpbmVjYXA9ImJ1dHQiIGQ9Ik0xNCAxNi41IDExIDE0aDIzbC0zIDIuNXpNMTEgMTRWOWg0djJoNVY5aDV2Mmg1VjloNHY1eiIvPjxwYXRoIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2VjZWNlYyIgc3Ryb2tlLWxpbmVqb2luPSJtaXRlciIgc3Ryb2tlLXdpZHRoPSIxIiBkPSJNMTIgMzUuNWgyMW0tMjAtNGgxOW0tMTgtMmgxN20tMTctMTNoMTdNMTEgMTRoMjMiLz48L2c+PC9zdmc+"); }
+  .rcell { --c: #2f8a55; position: relative; overflow: hidden; isolation: isolate; border-color: color-mix(in srgb, var(--c) 30%, var(--line)); background: linear-gradient(150deg, color-mix(in srgb, var(--c) 17%, var(--surface)), var(--surface) 62%); box-shadow: var(--lift); }
+  .rcell[data-cat="blitz"] { --c: #d08a12; } .rcell[data-cat="bullet"] { --c: #cf4456; } .rcell[data-cat="puzzle"] { --c: #3f72d0; }
+  .rcell::before { content: ""; position: absolute; inset: 0 0 auto; height: 3px; background: linear-gradient(90deg, var(--c), transparent 85%); }
+  .rcell::after { content: ""; position: absolute; right: -10px; bottom: 6px; width: 70px; height: 70px; z-index: -1; opacity: 0.11; background: var(--c); -webkit-mask: var(--pN) center / contain no-repeat; mask: var(--pN) center / contain no-repeat; }
+  .rcell[data-cat="blitz"]::after { -webkit-mask-image: var(--pQ); mask-image: var(--pQ); } .rcell[data-cat="bullet"]::after { -webkit-mask-image: var(--pB); mask-image: var(--pB); } .rcell[data-cat="puzzle"]::after { -webkit-mask-image: var(--pR); mask-image: var(--pR); }
+  .rcell:hover { border-color: var(--c); }
+  .rc-top svg { box-sizing: content-box; padding: 6px; border-radius: 10px; stroke: var(--c); background: color-mix(in srgb, var(--c) 17%, transparent); }
+  .rc-val { font-size: 1.45rem; letter-spacing: -0.02em; margin-top: 2px; }
+  .rc-spark polyline { stroke: var(--c); } .rc-spark polygon { fill: var(--c); opacity: 0.14; stroke: none; }
+  @media (min-width: 700px) { .rc-val { font-size: 2rem; } .rcell::after { width: 104px; height: 104px; } }
+
+  .tile, .navrow .icon-btn, .btn:not(.primary) { background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0) 60%, rgba(var(--accent-rgb), 0.07)); }
+  :root[data-theme="dark"] .tile, :root[data-theme="dark"] .navrow .icon-btn, :root[data-theme="dark"] .btn:not(.primary) { background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0) 60%, rgba(var(--accent-rgb), 0.1)); }
+  .tile { box-shadow: var(--lift); }
+  .tile:not(:disabled) svg { stroke: var(--accent); }
+  .tile:not(:disabled):hover { border-color: var(--accent); }
+  .navrow .icon-btn { border: 1px solid var(--line); box-shadow: var(--lift); }
+  .navrow .icon-btn:disabled { box-shadow: none; }
+
+  .fcard { position: relative; overflow: hidden; isolation: isolate; background-image: linear-gradient(145deg, rgba(var(--accent-rgb), 0.09), rgba(var(--accent-rgb), 0) 55%); }
+  .fcard::after { content: ""; position: absolute; right: -14px; bottom: -12px; width: 92px; height: 92px; z-index: -1; opacity: 0.07; background: var(--ink); -webkit-mask: var(--pN) center / contain no-repeat; mask: var(--pN) center / contain no-repeat; }
+  .fcard:nth-child(3n+2)::after { -webkit-mask-image: var(--pR); mask-image: var(--pR); } .fcard:nth-child(3n)::after { -webkit-mask-image: var(--pQ); mask-image: var(--pQ); }
+  .fcard > svg { box-sizing: content-box; padding: 9px; border-radius: 13px; background: rgba(var(--accent-rgb), 0.11); }
+  .chip.skel { width: 84px; height: 20px; background: linear-gradient(100deg, var(--chip) 30%, var(--line) 50%, var(--chip) 70%) 0 0 / 250% 100%; animation: skel 1.1s linear infinite; }
+  @keyframes skel { to { background-position: -250% 0; } }
+
+  .moves, .anMoves, .awEmpty { position: relative; isolation: isolate; }
+  .moves::after, .anMoves::after, .awEmpty::after { content: ""; position: absolute; right: 10px; bottom: 8px; width: 64px; height: 64px; z-index: -1; pointer-events: none; opacity: 0.08; background: var(--ink); -webkit-mask: var(--pN) center / contain no-repeat; mask: var(--pN) center / contain no-repeat; }
+  @media (prefers-reduced-motion: reduce) { .chip.skel { animation: none; } }
+  .fcard.rcard { --c: #cf4456; border-color: color-mix(in srgb, var(--c) 30%, var(--line)); background-image: linear-gradient(150deg, color-mix(in srgb, var(--c) 16%, transparent), transparent 62%); }
+  .fcard.rcard[data-cat="blitz"] { --c: #d08a12; } .fcard.rcard[data-cat="rapid"] { --c: #2f8a55; }
+  .fcard.rcard::after { display: none; }
+  .fcard.rcard::before { content: ""; position: absolute; inset: 0 0 auto; height: 3px; background: linear-gradient(90deg, var(--c), transparent 85%); }
+  .fcard.rcard .rhead > svg { box-sizing: content-box; padding: 9px; border-radius: 13px; stroke: var(--c); background: color-mix(in srgb, var(--c) 17%, transparent); }
+  .fcard.rcard .rrate { color: var(--c); font-size: 1.5rem; }
+  .fcard.rcard .tcb { border-color: color-mix(in srgb, var(--c) 40%, var(--line)); background: linear-gradient(180deg, var(--surface), color-mix(in srgb, var(--c) 14%, var(--surface))); box-shadow: 0 3px 0 color-mix(in srgb, var(--c) 30%, transparent); font-weight: 700; font-variant-numeric: tabular-nums; }
+  .fcard.rcard .tcb:hover { border-color: var(--c); }
+  .fcard.rcard .tcb:active { translate: 0 2px; box-shadow: 0 1px 0 color-mix(in srgb, var(--c) 30%, transparent); }
+  /* judul Puzzle sejajar dengan Bermain, Lainnya, dan halaman menu lain */
+  #pzMenu .h-page, #pzMenu h1 { position: relative; top: 6px; margin-bottom: 14px; }
 </style>
 
+<script>/* mode Inggris: tahan teks sampai diterjemahkan, supaya teks Indonesia tidak sempat tampil */
+(function(){var p='auto';try{p=localStorage.getItem('chessbook.lang')||'auto'}catch(e){}var l=p;if(l!=='id'&&l!=='en'){var n=String((navigator.languages&&navigator.languages[0])||navigator.language||'').toLowerCase();l=(n.indexOf('id')===0||n.indexOf('in')===0)?'id':'en'}if(l!=='en')return;var d=document.documentElement;d.lang='en';d.classList.add('i18n-wait');document.addEventListener('DOMContentLoaded',function(){d.classList.remove('i18n-wait')})})();</script>
 </head>
 <body>
 <noscript><p>Chess Library by Christopher Kent Pratama (Kentdoz). Play chess against the computer, solve puzzles, analyze your games, and join tournaments. Please enable JavaScript to use it.</p></noscript>
@@ -1176,9 +1250,9 @@
             <div class="sgroup">
               <h2>Bahasa</h2>
               <div class="themeSeg lgSeg" id="langSeg" role="group" aria-label="Bahasa" data-notr>
-                <button type="button" data-l="auto">Auto</button>
-                <button type="button" data-l="id">Bahasa Indonesia</button>
-                <button type="button" data-l="en">English</button>
+                <button type="button" data-l="auto"><span class="lgIc"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9S14.6 18.4 12 21c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg></span>Auto</button>
+                <button type="button" data-l="id"><span class="lgIc">ID</span>Indonesia</button>
+                <button type="button" data-l="en"><span class="lgIc">EN</span>English</button>
               </div>
             </div>
             <div class="preview"><div class="mini" id="setPreview"></div></div>
@@ -4796,7 +4870,7 @@ return {route:route,weight:weight,books:function(){return BOOKS;},cats:function(
       var dy = rDaily(o), d = dy.played ? '<span class="rc-d ' + (dy.d > 0 ? 'up' : dy.d < 0 ? 'dn' : 'zz') + '">' + (dy.d > 0 ? '+' : '') + dy.d + '</span>' : '<span class="rc-d zz">\u2013</span>';
       var pts = dy.pts, mn = Math.min.apply(null, pts), mx = Math.max.apply(null, pts), rg = Math.max(1, mx - mn);
       var poly = pts.map(function (v, i) { return (i * 100 / (pts.length - 1)).toFixed(1) + ',' + (28 - (v - mn) / rg * 26).toFixed(1); }).join(' ');
-      h += '<a class="rcell" href="' + (c === 'puzzle' ? '#puzzle' : '#play') + '" data-cat="' + c + '"><div class="rc-top"><span class="rc-id"><svg viewBox="0 0 24 24" aria-hidden="true">' + ic + '</svg><span class="rc-name">' + CATN[c] + '</span></span>' + d + '</div><div class="rc-val">' + rShow(o) + '</div><svg class="rc-spark" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><polyline points="' + poly + '"/></svg><span class="rc-7">7 hari terakhir</span></a>';
+      h += '<a class="rcell" href="' + (c === 'puzzle' ? '#puzzle' : '#play') + '" data-cat="' + c + '"><div class="rc-top"><span class="rc-id"><svg viewBox="0 0 24 24" aria-hidden="true">' + ic + '</svg><span class="rc-name">' + CATN[c] + '</span></span>' + d + '</div><div class="rc-val">' + rShow(o) + '</div><svg class="rc-spark" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><polygon points="0,30 ' + poly + ' 100,30"/><polyline points="' + poly + '"/></svg><span class="rc-7">7 hari terakhir</span></a>';
     });
     document.querySelectorAll('.rgrid').forEach(function (g) { g.innerHTML = h; });
   }
@@ -6180,9 +6254,8 @@ return {route:route,weight:weight,books:function(){return BOOKS;},cats:function(
     PZ_T.forEach(function (t) {
       var a = PZ.data[t.id] || [], d = a.filter(function (p) { return done[p.id]; }).length;
       tot += a.length;
-      h += '<button class="fcard pzTheme" data-t="' + t.id + '"' + (a.length ? '' : ' disabled') + '><svg viewBox="0 0 24 24" aria-hidden="true">' + t.ic + '</svg><h3>' + t.n + '</h3><p>' + t.d + '</p><span class="chip">' + (a.length ? d + ' / ' + a.length + ' Selesai' : 'Belum Ada Data') + '</span></button>';
+      h += '<button class="fcard pzTheme" data-t="' + t.id + '"' + (a.length ? '' : ' disabled') + '><svg viewBox="0 0 24 24" aria-hidden="true">' + t.ic + '</svg><h3>' + t.n + '</h3><p>' + t.d + '</p>' + (a.length ? '<span class="chip">' + d + ' / ' + a.length + ' Selesai</span>' : '<span class="chip skel" aria-hidden="true"></span>') + '</button>';
     });
-    if (!tot && PZ.loaded === false) h = '<p class="lede">Data puzzle belum termuat. Pastikan folder puzzles ada di repo (mateIn1.json dan mateIn2.json), lalu muat ulang halaman.</p>' + h;
     $('pzThemes').innerHTML = h;
     $('pzAuto').disabled = !tot;
   }
@@ -7867,4 +7940,7 @@ return {route:route,weight:weight,books:function(){return BOOKS;},cats:function(
 })();
 </script>
 <!--/I18N-->
+<script>/* riak kecil saat tombol ditekan (tidak menggeser layout) */
+(function(){if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+document.addEventListener('pointerdown',function(e){var b=e.target.closest&&e.target.closest('button, .btn, .nav a');if(!b||b.disabled||b.classList.contains('sq')||b.closest('.board'))return;var r=b.getBoundingClientRect();if(!r.width)return;var w=document.createElement('span');w.className='tapfx'+(b.classList.contains('primary')?' lt':'');w.setAttribute('data-notr','');w.style.cssText='left:'+r.left+'px;top:'+r.top+'px;width:'+r.width+'px;height:'+r.height+'px;border-radius:'+getComputedStyle(b).borderRadius;var i=document.createElement('i'),d=Math.max(r.width,r.height)*2.2;i.style.cssText='width:'+d+'px;height:'+d+'px;left:'+(e.clientX-r.left-d/2)+'px;top:'+(e.clientY-r.top-d/2)+'px';w.appendChild(i);document.body.appendChild(w);setTimeout(function(){w.remove()},450)},{passive:true});})();</script>
 </body></html>
